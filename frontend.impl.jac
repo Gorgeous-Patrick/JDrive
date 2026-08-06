@@ -117,3 +117,31 @@ impl app.newFile -> None {
     cur spawn NewFile(name=name, mime="text/plain", size=0);
     refresh();
 }
+
+impl app.uploadPicked(e: ChangeEvent) -> None {
+    files = e.target.files;
+    if not files or files.length == 0 {
+        return;
+    }
+    file = files.item(0);
+    cur = crumbs[-1]["id"] if crumbs else rootId;
+    # v1: text files (btoa on file.text()); binary needs arrayBuffer -> base64
+    text = await file.text();
+    cur spawn UploadFile(
+        name=file.name, mime=(file.type or "text/plain"), content_b64=btoa(text)
+    );
+    e.target.value = "";
+    refresh();
+}
+
+impl app.downloadFile(id: str, name: str) -> None {
+    result = id spawn DownloadFile();
+    if not result.reports {
+        return;
+    }
+    r = result.reports[0];
+    a = document.createElement("a");
+    a.href = "data:" + r["mime"] + ";base64," + r["content_b64"];
+    a.download = r["name"];
+    a.click();
+}

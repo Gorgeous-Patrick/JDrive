@@ -1,7 +1,10 @@
 """JDrive - client app (served at /). Handler bodies in ./frontend.impl.jac."""
 
 import from "@jac/runtime" { jacSignup, jacLogin, jacLogout, jacIsLoggedIn }
-import from .server { GetRoot, ListFolder, NewFolder, NewFile, EntryView, FolderView }
+import from .server {
+    GetRoot, ListFolder, NewFolder, NewFile, UploadFile, DownloadFile,
+    EntryView, FolderView
+}
 import "./global.css";
 
 def:pub app -> JsxElement {
@@ -35,6 +38,8 @@ def:pub app -> JsxElement {
     async def refresh -> None;
     async def newFolder -> None;
     async def newFile -> None;
+    async def uploadPicked(e: ChangeEvent) -> None;
+    async def downloadFile(id: str, name: str) -> None;
 
     if checkingAuth {
         return <div className="jd-loading">Loading…</div>;
@@ -104,6 +109,16 @@ def:pub app -> JsxElement {
                 <div className="jd-spacer"></div>
                 <button className="jd-btn" onClick={lambda { newFolder(); }}>+ Folder</button>
                 <button className="jd-btn" onClick={lambda { newFile(); }}>+ File</button>
+                <input
+                    id="jd-file" type="file" style={{"display": "none"}}
+                    onChange={lambda (e: ChangeEvent) { uploadPicked(e); }}
+                />
+                <button
+                    className="jd-btn"
+                    onClick={lambda { document.getElementById("jd-file").click(); }}
+                >
+                    ↑ Upload
+                </button>
                 <button
                     className="jd-btn jd-btn-ghost"
                     onClick={lambda { handleLogout(); }}
@@ -128,6 +143,8 @@ def:pub app -> JsxElement {
                                     onClick={lambda {
                                         if e.kind == "folder" {
                                             openFolder(e.id, e.name);
+                                        } else {
+                                            downloadFile(e.id, e.name);
                                         }
                                     }}
                                 >
