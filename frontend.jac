@@ -15,7 +15,10 @@ def:pub app -> JsxElement {
         rootId: str = "",
         folder: FolderView | None = None,
         crumbs: list = [],
-        loading: bool = False;
+        loading: bool = False,
+        uploading: bool = False,
+        uploadName: str = "",
+        uploadPct: int = 0;
 
     can with entry {
         isLoggedIn = jacIsLoggedIn();
@@ -130,6 +133,20 @@ def:pub app -> JsxElement {
                     <span className="jd-btn-ic">↑</span> Upload
                 </button>
             </div>
+            {if uploading {
+                <div className="jd-progress">
+                    <div className="jd-progress-info">
+                        <span className="jd-progress-name">↑ {uploadName}</span>
+                        <span className="jd-progress-pct">{str(uploadPct)}%</span>
+                    </div>
+                    <div className="jd-progress-track">
+                        <div
+                            className="jd-progress-fill"
+                            style={{"width": str(uploadPct) + "%"}}
+                        ></div>
+                    </div>
+                </div>
+            }}
             <div className="jd-body">
                 {if loading {
                     <div className="jd-empty">Loading…</div>

@@ -111,23 +111,33 @@ impl app.uploadPicked(e: ChangeEvent) -> None {
     }
     file = files.item(0);
     cur = crumbs[-1]["id"] if crumbs else rootId;
-    # Native multipart upload. The jac client's `spawn` only sends JSON, so we
-    # post FormData directly; the browser sets the multipart Content-Type (with
-    # boundary) itself -- don't set it by hand. `jac_token` is the client's auth
-    # token in localStorage. Reflect.construct is how jac-client invokes `new`.
+    # Native multipart upload via XMLHttpRequest (fetch has no upload-progress
+    # events). The browser sets the multipart Content-Type/boundary itself.
+    # `jac_token` is the client's auth token; Reflect.construct is jac's `new`.
     fd = Reflect.construct(FormData, []);
     fd.append("file", file);
     token = localStorage.getItem("jac_token") or "";
-    await fetch(
-        "/walker/Upload/" + cur,
-        {
-            "method": "POST",
-            "headers": {"Authorization": "Bearer " + token},
-            "body": fd
+    uploading = True;
+    uploadName = file.name;
+    uploadPct = 0;
+    xhr = Reflect.construct(XMLHttpRequest, []);
+    xhr.upload.onprogress = lambda (ev: any) {
+        if ev.lengthComputable and ev.total > 0 {
+            uploadPct = Math.round(ev.loaded * 100 / ev.total);
         }
-    );
+    };
+    xhr.onload = lambda (ev: any) {
+        uploadPct = 100;
+        uploading = False;
+        refresh();
+    };
+    xhr.onerror = lambda (ev: any) {
+        uploading = False;
+    };
+    xhr.open("POST", "/walker/Upload/" + cur);
+    xhr.setRequestHeader("Authorization", "Bearer " + token);
+    xhr.send(fd);
     e.target.value = "";
-    refresh();
 }
 
 impl app.downloadFile(id: str, name: str) -> None {
