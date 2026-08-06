@@ -1,0 +1,6 @@
+# jac build cache, generated client (node_modules, vite bundle), local data store
+.jac/
+# local env / secrets
+.env
+# stray backups
+*.bak

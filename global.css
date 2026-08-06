@@ -1,0 +1,56 @@
+:root {
+  --bg: #0f1420; --panel: #171f30; --line: #29344d; --ink: #e8edf6;
+  --dim: #93a1b8; --blue: #4f9cff; --blue2: #2b6fd6; --amber: #ffc857;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+a { color: var(--blue); cursor: pointer; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.jd-loading { padding: 40px; color: var(--dim); }
+.jd-brand { font-weight: 700; letter-spacing: .5px; }
+.jd-brand-big { font-size: 30px; margin-bottom: 6px; color: var(--blue); }
+
+/* auth */
+.jd-auth-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+.jd-auth-card { width: 340px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 14px; padding: 30px 28px; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+.jd-auth-title { color: var(--dim); font-size: 15px; margin-bottom: 6px; }
+.jd-input { background: #0d1422; border: 1px solid var(--line); border-radius: 8px;
+  padding: 11px 12px; color: var(--ink); font-size: 15px; outline: none; }
+.jd-input:focus { border-color: var(--blue); }
+.jd-error { color: #ff6b6b; font-size: 13px; }
+.jd-auth-switch { text-align: center; font-size: 13px; color: var(--dim); margin-top: 4px; }
+
+/* buttons */
+.jd-btn { background: #1d2740; border: 1px solid var(--line); color: var(--ink);
+  border-radius: 8px; padding: 8px 14px; font-size: 14px; cursor: pointer; }
+.jd-btn:hover { border-color: var(--blue); }
+.jd-btn-primary { background: var(--blue2); border-color: var(--blue2); font-weight: 600; }
+.jd-btn-primary:hover { background: var(--blue); }
+.jd-btn-ghost { background: transparent; }
+.jd-block { width: 100%; padding: 11px; margin-top: 4px; }
+
+/* app */
+.jd-app { min-height: 100vh; display: flex; flex-direction: column; }
+.jd-topbar { display: flex; align-items: center; gap: 12px; padding: 12px 20px;
+  border-bottom: 1px solid var(--line); background: var(--panel); }
+.jd-crumbs { display: flex; align-items: center; flex-wrap: wrap; font-size: 15px; }
+.jd-crumb { display: inline-flex; align-items: center; }
+.jd-sep { color: var(--dim); margin: 0 8px; }
+.jd-crumb:last-child .jd-sep { display: none; }
+.jd-spacer { flex: 1; }
+
+.jd-body { padding: 24px; flex: 1; }
+.jd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.jd-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 20px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  cursor: default; transition: border-color .12s, transform .12s; }
+.jd-folder { cursor: pointer; }
+.jd-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+.jd-icon { font-size: 40px; line-height: 1; }
+.jd-cardname { font-size: 14px; text-align: center; word-break: break-word; }
+.jd-meta { font-size: 12px; color: var(--dim); }
+.jd-empty { color: var(--dim); padding: 30px 0; grid-column: 1 / -1; }
