@@ -75,3 +75,14 @@ walker NewFile {
         size: int = 0;
     can run with Folder entry;
 }
+
+walker UploadFile {
+    has name: str,
+        mime: str = "application/octet-stream",
+        content_b64: str = "";      # the file's bytes, base64-encoded
+    can run with Folder entry;
+}
+
+walker DownloadFile {
+    can run with File entry;         # reports {name, mime, size, content_b64}
+}

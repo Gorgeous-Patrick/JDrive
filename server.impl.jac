@@ -56,3 +56,40 @@ impl NewFile.run {
     here +>: Contains :+> f;
     report EntryView(id=jid(f), kind="file", name=f.name, size=f.size, mime=f.mime);
 }
+
+impl UploadFile.run {
+    import os;
+    import from base64 { b64decode }
+    raw = b64decode(self.content_b64) if self.content_b64 else b"";
+    f = File(
+        name=self.name, mime=self.mime, size=len(raw),
+        created_at=now(), updated_at=now()
+    );
+    here +>: Contains :+> f;
+    key = jid(f);                     # file's own id -> unique, slash-free
+    blobs = os.path.join(os.getcwd(), "blobs");
+    os.makedirs(blobs, exist_ok=True);
+    with open(os.path.join(blobs, key), "wb") as fh {
+        fh.write(raw);
+    }
+    f.blob_key = key;
+    report EntryView(id=jid(f), kind="file", name=f.name, size=f.size, mime=f.mime);
+}
+
+impl DownloadFile.run {
+    import os;
+    import from base64 { b64encode }
+    content = "";
+    if here.blob_key {
+        path = os.path.join(os.getcwd(), "blobs", here.blob_key);
+        if os.path.exists(path) {
+            with open(path, "rb") as fh {
+                content = b64encode(fh.read()).decode("ascii");
+            }
+        }
+    }
+    report {
+        "name": here.name, "mime": here.mime,
+        "size": here.size, "content_b64": content
+    };
+}

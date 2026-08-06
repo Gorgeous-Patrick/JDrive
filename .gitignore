@@ -1,5 +1,7 @@
 # jac build cache, generated client (node_modules, vite bundle), local data store
 .jac/
+# uploaded file bytes (object-storage stand-in)
+blobs/
 # local env / secrets
 .env
 # stray backups
