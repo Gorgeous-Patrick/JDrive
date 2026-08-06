@@ -92,38 +92,46 @@ def:pub app -> JsxElement {
     }
 
     fv = folder;
+    myUsername = localStorage.getItem("jdrive_username") or "";
     return
         <div className="jd-app">
-            <div className="jd-topbar">
-                <div className="jd-brand">▲ JDrive</div>
-                <div className="jd-crumbs">
-                    {for c in crumbs {
-                        <span className="jd-crumb" key={c["id"]}>
-                            <a onClick={lambda { openFolder(c["id"], c["name"]); }}>
-                                {c["name"]}
-                            </a>
-                            <span className="jd-sep">/</span>
-                        </span>
-                    }}
-                </div>
+            <header className="jd-appbar">
+                <div className="jd-brand"><span className="jd-logo">▲</span> JDrive</div>
                 <div className="jd-spacer"></div>
-                <button className="jd-btn" onClick={lambda { newFolder(); }}>+ Folder</button>
-                <button className="jd-btn" onClick={lambda { newFile(); }}>+ File</button>
-                <input
-                    id="jd-file" type="file" style={{"display": "none"}}
-                    onChange={lambda (e: ChangeEvent) { uploadPicked(e); }}
-                />
-                <button
-                    className="jd-btn"
-                    onClick={lambda { document.getElementById("jd-file").click(); }}
-                >
-                    ↑ Upload
-                </button>
+                <div className="jd-avatar" title={myUsername}>
+                    {(myUsername[:1].upper() if myUsername else "?")}
+                </div>
                 <button
                     className="jd-btn jd-btn-ghost"
                     onClick={lambda { handleLogout(); }}
                 >
                     Sign out
+                </button>
+            </header>
+            <div className="jd-toolbar">
+                <nav className="jd-crumbs">
+                    {for c in crumbs {
+                        <span className="jd-crumb" key={c["id"]}>
+                            <a onClick={lambda { openFolder(c["id"], c["name"]); }}>
+                                {c["name"]}
+                            </a>
+                            <span className="jd-sep">›</span>
+                        </span>
+                    }}
+                </nav>
+                <div className="jd-spacer"></div>
+                <input
+                    id="jd-file" type="file" style={{"display": "none"}}
+                    onChange={lambda (e: ChangeEvent) { uploadPicked(e); }}
+                />
+                <button className="jd-btn" onClick={lambda { newFolder(); }}>
+                    <span className="jd-btn-ic">＋</span> New folder
+                </button>
+                <button
+                    className="jd-btn jd-btn-primary"
+                    onClick={lambda { document.getElementById("jd-file").click(); }}
+                >
+                    <span className="jd-btn-ic">↑</span> Upload
                 </button>
             </div>
             <div className="jd-body">
