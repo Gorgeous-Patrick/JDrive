@@ -1,14 +1,18 @@
 """JDrive backend - nodes, edges, and walker endpoints.
 
-v1 (no auth yet): a single global root owns the drive. Walkers are spawned
-on `root` (GetRoot) or directly on a Folder anchor by id (ListFolder /
-NewFolder / NewFile), so the client addresses folders by id.
+File bytes are stored on the server via the ambient `store()` builtin
+(LocalStorage, local disk under ./blobs). Uploads use a native multipart
+`UploadFile` field; the File node keeps a `blob_key` = the storage path.
 
-Sharing (a `SharedWith` edge + native access grants) is intentionally
-deferred; the schema below is ready for it.
+v1: a single global root owns the drive; walkers spawn on `root` (GetRoot) or
+on a Folder/File anchor by id. Sharing is deferred; the schema is ready.
 """
 
 import from datetime { datetime }
+import from fastapi { UploadFile }
+
+# local-disk object store (no cloud); create_dirs=True by default
+glob storage: any = store(base_path="./blobs");
 
 def now() -> str {
     return datetime.now().isoformat();
@@ -30,7 +34,7 @@ node File {
     has name: str = "";
     has mime: str = "application/octet-stream";
     has size: int = 0;
-    has blob_key: str = "";
+    has blob_key: str = "";       # storage path of the bytes
     has created_at: str = "";
     has updated_at: str = "";
     has trashed: bool = False;
@@ -39,10 +43,10 @@ node File {
 # --- edges ------------------------------------------------------------------
 edge Contains {}
 
-# --- views (plain data returned to the client) ------------------------------
+# --- views ------------------------------------------------------------------
 obj EntryView {
     has id: str = "",
-        kind: str = "",      # "folder" | "file"
+        kind: str = "",       # "folder" | "file"
         name: str = "",
         size: int = 0,
         mime: str = "";
@@ -69,20 +73,11 @@ walker NewFolder {
     can run with Folder entry;
 }
 
-walker NewFile {
-    has name: str,
-        mime: str = "text/plain",
-        size: int = 0;
+walker Upload {
+    has file: UploadFile;         # native multipart file param
     can run with Folder entry;
 }
 
-walker UploadFile {
-    has name: str,
-        mime: str = "application/octet-stream",
-        content_b64: str = "";      # the file's bytes, base64-encoded
-    can run with Folder entry;
-}
-
-walker DownloadFile {
-    can run with File entry;         # reports {name, mime, size, content_b64}
+walker Download {
+    can run with File entry;      # reports {name, mime, size, content_b64}
 }

@@ -104,20 +104,6 @@ impl app.newFolder -> None {
     refresh();
 }
 
-impl app.newFile -> None {
-    raw = prompt("New file name:", "note.txt");
-    if not raw {
-        return;
-    }
-    name = raw.strip();
-    if not name {
-        return;
-    }
-    cur = crumbs[-1]["id"] if crumbs else rootId;
-    cur spawn NewFile(name=name, mime="text/plain", size=0);
-    refresh();
-}
-
 impl app.uploadPicked(e: ChangeEvent) -> None {
     files = e.target.files;
     if not files or files.length == 0 {
@@ -125,29 +111,27 @@ impl app.uploadPicked(e: ChangeEvent) -> None {
     }
     file = files.item(0);
     cur = crumbs[-1]["id"] if crumbs else rootId;
-    # Base64-encode the raw bytes (handles binary / UTF-8, not just Latin1).
-    # Reflect.construct(...) is how jac-client code invokes a JS constructor.
-    buf = await file.arrayBuffer();
-    bytes = Reflect.construct(Uint8Array, [buf]);
-    binary = "";
-    n = bytes.length;
-    i = 0;
-    while i < n {                                   # chunk to dodge apply()'s arg cap
-        end = (i + 8192) if (i + 8192) < n else n;
-        binary += String.fromCharCode.apply(String, bytes.subarray(i, end));
-        i = end;
-    }
-    cur spawn UploadFile(
-        name=file.name,
-        mime=(file.type or "application/octet-stream"),
-        content_b64=btoa(binary)
+    # Native multipart upload. The jac client's `spawn` only sends JSON, so we
+    # post FormData directly; the browser sets the multipart Content-Type (with
+    # boundary) itself -- don't set it by hand. `jac_token` is the client's auth
+    # token in localStorage. Reflect.construct is how jac-client invokes `new`.
+    fd = Reflect.construct(FormData, []);
+    fd.append("file", file);
+    token = localStorage.getItem("jac_token") or "";
+    await fetch(
+        "/walker/Upload/" + cur,
+        {
+            "method": "POST",
+            "headers": {"Authorization": "Bearer " + token},
+            "body": fd
+        }
     );
     e.target.value = "";
     refresh();
 }
 
 impl app.downloadFile(id: str, name: str) -> None {
-    result = id spawn DownloadFile();
+    result = id spawn Download();
     if not result.reports {
         return;
     }

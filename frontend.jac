@@ -1,10 +1,7 @@
 """JDrive - client app (served at /). Handler bodies in ./frontend.impl.jac."""
 
 import from "@jac/runtime" { jacSignup, jacLogin, jacLogout, jacIsLoggedIn }
-import from .server {
-    GetRoot, ListFolder, NewFolder, NewFile, UploadFile, DownloadFile,
-    EntryView, FolderView
-}
+import from .server { GetRoot, ListFolder, NewFolder, Download, EntryView, FolderView }
 import "./global.css";
 
 def:pub app -> JsxElement {
@@ -37,7 +34,6 @@ def:pub app -> JsxElement {
     async def openFolder(id: str, name: str) -> None;
     async def refresh -> None;
     async def newFolder -> None;
-    async def newFile -> None;
     async def uploadPicked(e: ChangeEvent) -> None;
     async def downloadFile(id: str, name: str) -> None;
 
