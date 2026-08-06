@@ -125,10 +125,22 @@ impl app.uploadPicked(e: ChangeEvent) -> None {
     }
     file = files.item(0);
     cur = crumbs[-1]["id"] if crumbs else rootId;
-    # v1: text files (btoa on file.text()); binary needs arrayBuffer -> base64
-    text = await file.text();
+    # Base64-encode the raw bytes (handles binary / UTF-8, not just Latin1).
+    # Reflect.construct(...) is how jac-client code invokes a JS constructor.
+    buf = await file.arrayBuffer();
+    bytes = Reflect.construct(Uint8Array, [buf]);
+    binary = "";
+    n = bytes.length;
+    i = 0;
+    while i < n {                                   # chunk to dodge apply()'s arg cap
+        end = (i + 8192) if (i + 8192) < n else n;
+        binary += String.fromCharCode.apply(String, bytes.subarray(i, end));
+        i = end;
+    }
     cur spawn UploadFile(
-        name=file.name, mime=(file.type or "text/plain"), content_b64=btoa(text)
+        name=file.name,
+        mime=(file.type or "application/octet-stream"),
+        content_b64=btoa(binary)
     );
     e.target.value = "";
     refresh();
