@@ -8,6 +8,12 @@ entry-point = "main.jac"
 base_route_app = "app"
 docs_enabled = true
 
+[environments.ttg.run]
+prefetching = "ttg"
+prefetch_limit = 200
+
+[plugins.client]
+
 [scale.jwt]
 secret = "jdrive-dev-secret-change-in-production"
 algorithm = "HS256"

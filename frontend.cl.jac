@@ -1,7 +1,16 @@
 """JDrive - client app (served at /). Handler bodies in ./frontend.impl.jac."""
 
 import from "@jac/runtime" { jacSignup, jacLogin, jacLogout, jacIsLoggedIn }
-import from .server { GetRoot, ListFolder, NewFolder, Download, EntryView, FolderView }
+sv import from server {
+    GetRoot,
+    ListFolder,
+    VisibleFolderTree,
+    NewFolder,
+    Download,
+    EntryView,
+    FolderView,
+    FolderTreeView
+}
 import "./global.css";
 
 def:pub app -> JsxElement {
@@ -12,10 +21,13 @@ def:pub app -> JsxElement {
         authPassword: str = "",
         authError: str = "",
         authLoading: bool = False,
-        rootId: str = "",
+        rootId: any = "",
         folder: FolderView | None = None,
-        crumbs: list = [],
+        tree: FolderTreeView | None = None,
+        crumbs: list[dict[str, any]] = [],
         loading: bool = False,
+        treeOpen: bool = True,
+        treeLoading: bool = False,
         uploading: bool = False,
         uploadName: str = "",
         uploadPct: int = 0;
@@ -34,11 +46,13 @@ def:pub app -> JsxElement {
     async def handleSignup -> None;
     def handleLogout -> None;
     async def openDrive -> None;
-    async def openFolder(id: str, name: str) -> None;
+    async def openFolder(id: any, name: str) -> None;
     async def refresh -> None;
+    async def refreshTree(id: any) -> None;
+    async def toggleTree -> None;
     async def newFolder -> None;
     async def uploadPicked(e: ChangeEvent) -> None;
-    async def downloadFile(id: str, name: str) -> None;
+    async def downloadFile(id: any, name: str) -> None;
 
     if checkingAuth {
         return <div className="jd-loading">Loading…</div>;
@@ -91,6 +105,8 @@ def:pub app -> JsxElement {
     }
 
     fv = folder;
+    tv = tree;
+    curId = crumbs[-1]["id"] if crumbs else rootId;
     myUsername = localStorage.getItem("jdrive_username") or "";
     return
         <div className="jd-app">
@@ -123,12 +139,21 @@ def:pub app -> JsxElement {
                     id="jd-file" type="file" style={{"display": "none"}}
                     onChange={lambda (e: ChangeEvent) { uploadPicked(e); }}
                 />
+                <button
+                    className={("jd-btn jd-btn-active" if treeOpen else "jd-btn")}
+                    onClick={lambda { toggleTree(); }}
+                >
+                    <span className="jd-btn-ic">☰</span> Folders
+                </button>
                 <button className="jd-btn" onClick={lambda { newFolder(); }}>
                     <span className="jd-btn-ic">＋</span> New folder
                 </button>
                 <button
                     className="jd-btn jd-btn-primary"
-                    onClick={lambda { document.getElementById("jd-file").click(); }}
+                    onClick={lambda {
+                        picker: any = document.getElementById("jd-file");
+                        picker.click();
+                    }}
                 >
                     <span className="jd-btn-ic">↑</span> Upload
                 </button>
@@ -148,44 +173,75 @@ def:pub app -> JsxElement {
                 </div>
             }}
             <div className="jd-body">
-                {if loading {
-                    <div className="jd-empty">Loading…</div>
-                } else {
-                    <div className="jd-grid">
-                        {if fv is not None {
-                            for e in fv.entries {
-                                <div
-                                    className={(
-                                        "jd-card jd-folder"
-                                            if e.kind == "folder"
-                                            else "jd-card jd-file"
-                                    )}
-                                    key={e.id}
-                                    onClick={lambda {
-                                        if e.kind == "folder" {
-                                            openFolder(e.id, e.name);
-                                        } else {
-                                            downloadFile(e.id, e.name);
-                                        }
-                                    }}
-                                >
-                                    <div className="jd-icon">
-                                        {("📁" if e.kind == "folder" else "📄")}
-                                    </div>
-                                    <div className="jd-cardname">{e.name}</div>
-                                    {if e.kind == "file" {
-                                        <div className="jd-meta">{str(e.size)} bytes</div>
-                                    }}
-                                </div>
-                            }
-                        }}
-                        {if (fv is not None and not fv.entries) {
-                            <div className="jd-empty">
-                                This folder is empty — use “+ Folder” or “+ File”.
-                            </div>
-                        }}
-                    </div>
+                {if treeOpen {
+                    <aside className="jd-tree-panel">
+                        <div className="jd-tree-head">
+                            <span>Folders</span>
+                            {if treeLoading { <span className="jd-tree-status">Loading…</span> }}
+                        </div>
+                        <div className="jd-tree-list">
+                            {if tv is not None {
+                                for e in tv.entries {
+                                    <button
+                                        className={(
+                                            "jd-tree-row jd-tree-row-active"
+                                                if e.id == curId
+                                                else "jd-tree-row"
+                                        )}
+                                        key={e.id}
+                                        style={{"paddingLeft": str(10 + e.depth * 16) + "px"}}
+                                        onClick={lambda { openFolder(e.id, e.name); }}
+                                    >
+                                        <span className="jd-tree-icon">▸</span>
+                                        <span className="jd-tree-name">{e.name}</span>
+                                    </button>
+                                }
+                            } else {
+                                <div className="jd-tree-empty">Loading…</div>
+                            }}
+                        </div>
+                    </aside>
                 }}
+                <main className="jd-file-pane">
+                    {if loading {
+                        <div className="jd-empty">Loading…</div>
+                    } else {
+                        <div className="jd-grid">
+                            {if fv is not None {
+                                for e in fv.entries {
+                                    <div
+                                        className={(
+                                            "jd-card jd-folder"
+                                                if e.kind == "folder"
+                                                else "jd-card jd-file"
+                                        )}
+                                        key={e.id}
+                                        onClick={lambda {
+                                            if e.kind == "folder" {
+                                                openFolder(e.id, e.name);
+                                            } else {
+                                                downloadFile(e.id, e.name);
+                                            }
+                                        }}
+                                    >
+                                        <div className="jd-icon">
+                                            {("📁" if e.kind == "folder" else "📄")}
+                                        </div>
+                                        <div className="jd-cardname">{e.name}</div>
+                                        {if e.kind == "file" {
+                                            <div className="jd-meta">{str(e.size)} bytes</div>
+                                        }}
+                                    </div>
+                                }
+                            }}
+                            {if (fv is not None and not fv.entries) {
+                                <div className="jd-empty">
+                                    This folder is empty — use “+ Folder” or “+ File”.
+                                </div>
+                            }}
+                        </div>
+                    }}
+                </main>
             </div>
         </div>;
 }

@@ -41,6 +41,8 @@ button { font-family: inherit; }
 }
 .jd-btn:hover { background: #f9fafe; border-color: #c3cbdd; }
 .jd-btn:active { transform: translateY(1px); }
+.jd-btn-active { background: var(--primary-soft); border-color: #b8c9ff; color: var(--primary); }
+.jd-btn-active:hover { background: #e5edff; border-color: #a9beff; }
 .jd-btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 1px 2px rgba(37,99,235,.35); }
 .jd-btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
 .jd-btn-ghost { background: transparent; border-color: transparent; color: var(--muted); }
@@ -100,7 +102,36 @@ button { font-family: inherit; }
 .jd-progress-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width .15s ease; }
 
 /* ---------- grid ---------- */
-.jd-body { flex: 1; padding: 12px 24px 32px; }
+.jd-body {
+  flex: 1; padding: 12px 24px 32px;
+  display: flex; align-items: flex-start; gap: 18px;
+}
+.jd-file-pane { flex: 1; min-width: 0; }
+.jd-tree-panel {
+  width: 270px; flex: 0 0 270px; max-height: calc(100vh - 130px);
+  position: sticky; top: 74px; overflow: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.jd-tree-head {
+  display: flex; align-items: center; gap: 10px; justify-content: space-between;
+  padding: 12px 14px; border-bottom: 1px solid var(--border);
+  color: var(--muted); font-size: 12px; font-weight: 700;
+  text-transform: uppercase;
+}
+.jd-tree-status { font-weight: 500; text-transform: none; }
+.jd-tree-list { padding: 6px; }
+.jd-tree-row {
+  width: 100%; min-height: 34px; display: flex; align-items: center; gap: 7px;
+  background: transparent; border: 0; border-radius: 8px;
+  color: var(--ink); cursor: pointer; font-size: 14px; text-align: left;
+}
+.jd-tree-row:hover { background: #f3f6fb; }
+.jd-tree-row-active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.jd-tree-row-active:hover { background: #e5edff; }
+.jd-tree-icon { width: 14px; flex: 0 0 14px; color: var(--muted); font-size: 11px; line-height: 1; }
+.jd-tree-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jd-tree-empty { color: var(--muted); padding: 18px 12px; font-size: 14px; }
 .jd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 16px; }
 .jd-card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
@@ -116,4 +147,14 @@ button { font-family: inherit; }
 .jd-empty {
   grid-column: 1 / -1; color: var(--muted); text-align: center;
   padding: 64px 0; font-size: 15px; border: 2px dashed var(--border); border-radius: 16px; background: #fbfcfe;
+}
+
+@media (max-width: 760px) {
+  .jd-toolbar { flex-wrap: wrap; }
+  .jd-body { flex-direction: column; }
+  .jd-tree-panel {
+    width: 100%; flex: 0 0 auto; max-height: 240px;
+    position: static;
+  }
+  .jd-file-pane { width: 100%; }
 }

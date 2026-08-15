@@ -2,6 +2,15 @@
 .jac/
 # uploaded file bytes (object-storage stand-in)
 blobs/
+# sweep / benchmark outputs
+data/
+logs/
+profiles/
+jac_db.dump
+sweep_seed.json
+sweep_prefetch_limit.csv
+sweep_stdout.log
+sweep.pid
 # local env / secrets
 .env
 # stray backups

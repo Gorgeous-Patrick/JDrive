@@ -54,6 +54,7 @@ impl app.handleLogout -> None {
     localStorage.removeItem("jdrive_username");
     isLoggedIn = False;
     folder = None;
+    tree = None;
     crumbs = [];
     rootId = "";
 }
@@ -68,7 +69,7 @@ impl app.openDrive -> None {
     }
 }
 
-impl app.openFolder(id: str, name: str) -> None {
+impl app.openFolder(id: any, name: str) -> None {
     ids = [c["id"] for c in crumbs];
     if id in ids {
         crumbs = crumbs[:ids.index(id) + 1];
@@ -79,6 +80,9 @@ impl app.openFolder(id: str, name: str) -> None {
     result = id spawn ListFolder();
     folder = result.reports[0] if result.reports else None;
     loading = False;
+    if treeOpen {
+        refreshTree(rootId if rootId else id);
+    }
 }
 
 impl app.refresh -> None {
@@ -88,14 +92,39 @@ impl app.refresh -> None {
     cur = crumbs[-1]["id"];
     result = cur spawn ListFolder();
     folder = result.reports[0] if result.reports else None;
+    if treeOpen {
+        refreshTree(rootId if rootId else cur);
+    }
+}
+
+impl app.refreshTree(id: any) -> None {
+    if not id {
+        tree = None;
+        return;
+    }
+    treeLoading = True;
+    result = id spawn VisibleFolderTree();
+    tree = result.reports[0] if result.reports else None;
+    treeLoading = False;
+}
+
+impl app.toggleTree -> None {
+    nextOpen = not treeOpen;
+    treeOpen = nextOpen;
+    if nextOpen {
+        cur = rootId if rootId else (crumbs[-1]["id"] if crumbs else "");
+        if cur {
+            refreshTree(cur);
+        }
+    }
 }
 
 impl app.newFolder -> None {
-    raw = prompt("New folder name:", "");
+    raw: any = prompt("New folder name:", "");
     if not raw {
         return;
     }
-    name = raw.strip();
+    name: str = str(raw).strip();
     if not name {
         return;
     }
@@ -105,22 +134,22 @@ impl app.newFolder -> None {
 }
 
 impl app.uploadPicked(e: ChangeEvent) -> None {
-    files = e.target.files;
+    files: any = e.target.files;
     if not files or files.length == 0 {
         return;
     }
-    file = files.item(0);
+    file: any = files.item(0);
     cur = crumbs[-1]["id"] if crumbs else rootId;
     # Native multipart upload via XMLHttpRequest (fetch has no upload-progress
     # events). The browser sets the multipart Content-Type/boundary itself.
     # `jac_token` is the client's auth token; Reflect.construct is jac's `new`.
-    fd = Reflect.construct(FormData, []);
+    fd: any = Reflect.construct(FormData, []);
     fd.append("file", file);
-    token = localStorage.getItem("jac_token") or "";
+    token: str = str(localStorage.getItem("jac_token") or "");
     uploading = True;
-    uploadName = file.name;
+    uploadName = str(file.name);
     uploadPct = 0;
-    xhr = Reflect.construct(XMLHttpRequest, []);
+    xhr: any = Reflect.construct(XMLHttpRequest, []);
     xhr.upload.onprogress = lambda (ev: any) {
         if ev.lengthComputable and ev.total > 0 {
             uploadPct = Math.round(ev.loaded * 100 / ev.total);
@@ -134,20 +163,20 @@ impl app.uploadPicked(e: ChangeEvent) -> None {
     xhr.onerror = lambda (ev: any) {
         uploading = False;
     };
-    xhr.open("POST", "/walker/Upload/" + cur);
+    xhr.open("POST", "/walker/Upload/" + str(cur));
     xhr.setRequestHeader("Authorization", "Bearer " + token);
     xhr.send(fd);
     e.target.value = "";
 }
 
-impl app.downloadFile(id: str, name: str) -> None {
+impl app.downloadFile(id: any, name: str) -> None {
     result = id spawn Download();
     if not result.reports {
         return;
     }
-    r = result.reports[0];
-    a = document.createElement("a");
-    a.href = "data:" + r["mime"] + ";base64," + r["content_b64"];
-    a.download = r["name"];
+    r: any = result.reports[0];
+    a: any = document.createElement("a");
+    a.href = "data:" + str(r["mime"]) + ";base64," + str(r["content_b64"]);
+    a.download = str(r["name"]);
     a.click();
 }

@@ -58,6 +58,18 @@ obj FolderView {
         entries: list[EntryView] = [];
 }
 
+obj FolderTreeEntry {
+    has id: str = "",
+        name: str = "",
+        depth: int = 0,
+        path: str = "";
+}
+
+obj FolderTreeView {
+    has id: str = "",
+        entries: list[FolderTreeEntry] = [];
+}
+
 # --- walker endpoints -------------------------------------------------------
 
 walker GetRoot {
@@ -68,8 +80,23 @@ walker ListFolder {
     can run with Folder entry;
 }
 
+walker VisibleFolderTree {
+    has start_id: str = "",
+        entries: list[FolderTreeEntry] = [],
+        depths: dict[str, int] = {},
+        paths: dict[str, str] = {},
+        reports: list[FolderTreeView] = [];
+
+    can walk with Folder entry;
+    can done with Folder exit;
+}
+
 walker NewFolder {
     has name: str;
+    can run with Folder entry;
+}
+
+walker TrashFolder {
     can run with Folder entry;
 }
 

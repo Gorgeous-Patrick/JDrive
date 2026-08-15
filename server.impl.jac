@@ -41,15 +41,48 @@ impl ListFolder.run {
     report _folder_view(here);
 }
 
+impl VisibleFolderTree.walk {
+    cur_id = jid(here);
+    if not self.start_id {
+        self.start_id = cur_id;
+        self.depths[cur_id] = 0;
+        self.paths[cur_id] = here.name;
+    }
+    depth = self.depths.get(cur_id, 0);
+    path = self.paths.get(cur_id, here.name);
+    self.entries.append(
+        FolderTreeEntry(id=cur_id, name=here.name, depth=depth, path=path)
+    );
+    for child in [here ->:Contains:->[?:Folder, trashed == False]] {
+        child_id = jid(child);
+        self.depths[child_id] = depth + 1;
+        self.paths[child_id] = path + "/" + child.name;
+    }
+    visit [here ->:Contains:->[?:Folder, trashed == False]];
+}
+
+impl VisibleFolderTree.done {
+    if jid(here) == self.start_id {
+        self.entries.sort(key=lambda e: FolderTreeEntry : e.path);
+        report FolderTreeView(id=self.start_id, entries=self.entries);
+    }
+}
+
 impl NewFolder.run {
     f = Folder(name=self.name, created_at=now(), updated_at=now());
     here +>: Contains :+> f;
     report EntryView(id=jid(f), kind="folder", name=f.name);
 }
 
+impl TrashFolder.run {
+    here.trashed = True;
+    here.updated_at = now();
+    report EntryView(id=jid(here), kind="folder", name=here.name);
+}
+
 impl Upload.run {
-    fname = self.file.filename or "file";
-    fmime = self.file.content_type or "application/octet-stream";
+    fname: str = str(self.file.filename or "file");
+    fmime: str = str(self.file.content_type or "application/octet-stream");
     f = File(
         name=fname, mime=fmime, size=0, created_at=now(), updated_at=now()
     );
@@ -58,7 +91,7 @@ impl Upload.run {
     storage.upload(self.file.file, key);
     meta = storage.get_metadata(key);
     f.blob_key = key;
-    f.size = meta.get("size", 0) if meta else 0;
+    f.size = int(meta.get("size", 0)) if meta else 0;
     report EntryView(id=jid(f), kind="file", name=f.name, size=f.size, mime=f.mime);
 }
 
