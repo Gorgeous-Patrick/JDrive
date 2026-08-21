@@ -144,6 +144,58 @@ def create_branch(
     return ids
 
 
+def create_benchmark_root(
+    client: Client,
+    parent_id: str,
+    name: str,
+    visible_depth: int,
+    visible_branching: int,
+    hidden_depth: int,
+    hidden_branching: int,
+) -> dict[str, Any]:
+    """Create one independent VisibleFolderTree benchmark root.
+
+    Each root has one visible subtree and one same-shaped trashed subtree.
+    Starting the measured walker at the benchmark root makes sibling roots
+    disjoint training requests for pooled history predictors.
+    """
+    root_id = client.new_folder(parent_id, name)
+    print(f"{name}: root {root_id}")
+
+    print(f"{name}: creating visible branch")
+    visible_ids = create_branch(
+        client,
+        root_id,
+        f"{name}-visible",
+        visible_depth,
+        visible_branching,
+        f"{name}/visible",
+    )
+
+    print(f"{name}: creating hidden branch")
+    hidden_ids = create_branch(
+        client,
+        root_id,
+        f"{name}-hidden",
+        hidden_depth,
+        hidden_branching,
+        f"{name}/hidden",
+    )
+
+    print(f"{name}: marking hidden branch trashed")
+    for idx, folder_id in enumerate(hidden_ids, start=1):
+        client.trash_folder(folder_id)
+        if idx % 100 == 0:
+            print(f"  {name}/hidden: trashed {idx} folders", flush=True)
+
+    return {
+        "root_id": root_id,
+        "visible_folders": len(visible_ids),
+        "hidden_folders": len(hidden_ids),
+        "expected_visible_entries": 1 + len(visible_ids),
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Seed JDrive for TTG sweep tests")
     parser.add_argument("--base-url", default=os.environ.get("BASE_URL", "localhost:8000"))
@@ -153,6 +205,7 @@ def main() -> int:
     parser.add_argument("--visible-branching", type=int, default=int(os.environ.get("SWEEP_SEED_VISIBLE_BRANCHING", "4")))
     parser.add_argument("--hidden-depth", type=int, default=int(os.environ.get("SWEEP_SEED_HIDDEN_DEPTH", "5")))
     parser.add_argument("--hidden-branching", type=int, default=int(os.environ.get("SWEEP_SEED_HIDDEN_BRANCHING", "4")))
+    parser.add_argument("--train-roots", type=int, default=int(os.environ.get("SWEEP_SEED_TRAIN_ROOTS", "10")))
     parser.add_argument("--out", default=os.environ.get("SWEEP_SEED_FILE", "sweep_seed.json"))
     args = parser.parse_args()
 
@@ -164,44 +217,55 @@ def main() -> int:
     root = client.root_folder()
     root_id = str(root["id"])
     existing_names = {entry.get("name") for entry in client.list_folder(root_id).get("entries", [])}
-    if "sweep-visible" in existing_names:
+    if "sweep-measured" in existing_names or "sweep-visible" in existing_names:
         raise RuntimeError(
-            "sweep-visible already exists. Start with a fresh DB or remove the old sweep dataset."
+            "sweep benchmark data already exists. Start with a fresh DB or remove the old sweep dataset."
         )
 
-    print(f"root folder: {root_id}")
-    print("creating visible branch")
-    visible_ids = create_branch(
-        client,
-        root_id,
-        "sweep-visible",
-        args.visible_depth,
-        args.visible_branching,
-        "visible",
-    )
-    print("creating hidden branch")
-    hidden_ids = create_branch(
-        client,
-        root_id,
-        "sweep-hidden",
-        args.hidden_depth,
-        args.hidden_branching,
-        "hidden",
+    print(f"My Drive folder: {root_id}")
+    measured = create_benchmark_root(
+        client=client,
+        parent_id=root_id,
+        name="sweep-measured",
+        visible_depth=args.visible_depth,
+        visible_branching=args.visible_branching,
+        hidden_depth=args.hidden_depth,
+        hidden_branching=args.hidden_branching,
     )
 
-    print("marking hidden branch trashed")
-    for idx, folder_id in enumerate(hidden_ids, start=1):
-        client.trash_folder(folder_id)
-        if idx % 100 == 0:
-            print(f"  hidden: trashed {idx} folders", flush=True)
+    training_roots: list[dict[str, Any]] = []
+    for idx in range(args.train_roots):
+        training_roots.append(
+            create_benchmark_root(
+                client=client,
+                parent_id=root_id,
+                name=f"sweep-train-{idx:02d}",
+                visible_depth=args.visible_depth,
+                visible_branching=args.visible_branching,
+                hidden_depth=args.hidden_depth,
+                hidden_branching=args.hidden_branching,
+            )
+        )
 
     summary = {
-        "root_id": root_id,
+        "root_id": measured["root_id"],
+        "container_root_id": root_id,
         "username": args.username,
-        "visible_folders": len(visible_ids),
-        "hidden_folders": len(hidden_ids),
-        "expected_visible_entries": 1 + len(visible_ids),
+        "visible_folders": measured["visible_folders"],
+        "hidden_folders": measured["hidden_folders"],
+        "expected_visible_entries": measured["expected_visible_entries"],
+        "training_roots": training_roots,
+        "seed_shape": {
+            "visible_depth": args.visible_depth,
+            "visible_branching": args.visible_branching,
+            "hidden_depth": args.hidden_depth,
+            "hidden_branching": args.hidden_branching,
+            "train_roots": args.train_roots,
+        },
     }
+
+    # Legacy keys kept above: older scripts only read root_id,
+    # expected_visible_entries, visible_folders, and hidden_folders.
     Path(args.out).write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
     return 0

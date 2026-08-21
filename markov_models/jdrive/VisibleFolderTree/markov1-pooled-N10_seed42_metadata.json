@@ -1,0 +1,35 @@
+{
+  "access_log_records_all_tiers": true,
+  "app": "jdrive",
+  "limits": [
+    100,
+    250,
+    500,
+    750,
+    1000,
+    1500
+  ],
+  "policy": "markov1-pooled-N10",
+  "pool_size": 10,
+  "runtime_policy": "markov",
+  "seed": 42,
+  "train_n": 10,
+  "training_request_ids": [
+    "e2b9a7a708ce46f69e14ca78416ddfba",
+    "f67dc5b98a8d4a7a9d88e0dc841558ba",
+    "ccaa34da47e944da920b44837cd9a62f",
+    "279406219c834204b98d31be52dffc2d",
+    "6a06c2d898934606bfce6757e7ffc516",
+    "b517ae8ad8c54ff3ad8b6455408f043c",
+    "31086a92ee844b87ab768a1734f00062",
+    "08a5a5cdbc264749a97031dd8d077b4b",
+    "b8d9f6a57c1e4ef38189b2971a67b022",
+    "72d09315d4c349e8aea4b5eb241d3788"
+  ],
+  "training_skips_cold_start_protocol": true,
+  "trial_count": 10,
+  "trial_request_id": "e5857af852074926a10542ebd9f2ce63",
+  "trial_request_ids": [
+    "e5857af852074926a10542ebd9f2ce63"
+  ]
+}

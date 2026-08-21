@@ -1,0 +1,77 @@
+{
+  "root_id": "e5857af852074926a10542ebd9f2ce63",
+  "container_root_id": "794fd01f2dbb4a88810055423c737b55",
+  "username": "sweep_user",
+  "visible_folders": 341,
+  "hidden_folders": 341,
+  "expected_visible_entries": 342,
+  "training_roots": [
+    {
+      "root_id": "b8d9f6a57c1e4ef38189b2971a67b022",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "72d09315d4c349e8aea4b5eb241d3788",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "ccaa34da47e944da920b44837cd9a62f",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "f67dc5b98a8d4a7a9d88e0dc841558ba",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "08a5a5cdbc264749a97031dd8d077b4b",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "6a06c2d898934606bfce6757e7ffc516",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "b517ae8ad8c54ff3ad8b6455408f043c",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "e2b9a7a708ce46f69e14ca78416ddfba",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "279406219c834204b98d31be52dffc2d",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "31086a92ee844b87ab768a1734f00062",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    }
+  ],
+  "seed_shape": {
+    "visible_depth": 5,
+    "visible_branching": 4,
+    "hidden_depth": 5,
+    "hidden_branching": 4,
+    "train_roots": 10
+  }
+}

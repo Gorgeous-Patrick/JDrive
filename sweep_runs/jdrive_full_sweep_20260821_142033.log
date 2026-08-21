@@ -1,0 +1,1854 @@
+=== Python prefetch policy sweep: jdrive ===
+app_dir : /home/patrickli/Space/jaseci_env/jdrive
+config  : /home/patrickli/Space/jaseci_env/jdrive/jac.sweep.toml
+policies: oracle ttg markov1-pooled coaccess-pooled none
+limits  : 0 100 250 500 750 1000 1500
+trials  : 10
+db      : local_docker mongo=mongodb://localhost:27018 redis=redis://localhost:6380
+oracle  : mode=auto dir=/home/patrickli/Space/jaseci_env/jdrive/oracle_plans
+markov  : mode=auto dir=/home/patrickli/Space/jaseci_env/jdrive/markov_models
+coaccess: mode=auto dir=/home/patrickli/Space/jaseci_env/jdrive/coaccess_models threshold=0.05
+pooled  : train_ns=10 trials=10 seed=42
+co-pool : train_ns=10 trials=10 seed=42
+
+=== Preparing JDrive sweep seed dump ===
+ Container jdrive-mongodb Stopping 
+ Container jdrive-redis Stopping 
+ Container jdrive-mongodb Stopped 
+ Container jdrive-mongodb Removing 
+ Container jdrive-mongodb Removed 
+ Container jdrive-redis Stopped 
+ Container jdrive-redis Removing 
+ Container jdrive-redis Removed 
+ Network jdrive_default Removing 
+ Network jdrive_default Removed 
+{ ok: 1, dropped: 'jac_db' }
+OK
+My Drive folder: 794fd01f2dbb4a88810055423c737b55
+sweep-measured: root e5857af852074926a10542ebd9f2ce63
+sweep-measured: creating visible branch
+  sweep-measured/visible: created 100 folders
+  sweep-measured/visible: created 200 folders
+  sweep-measured/visible: created 300 folders
+sweep-measured: creating hidden branch
+  sweep-measured/hidden: created 100 folders
+  sweep-measured/hidden: created 200 folders
+  sweep-measured/hidden: created 300 folders
+sweep-measured: marking hidden branch trashed
+  sweep-measured/hidden: trashed 100 folders
+  sweep-measured/hidden: trashed 200 folders
+  sweep-measured/hidden: trashed 300 folders
+sweep-train-00: root b8d9f6a57c1e4ef38189b2971a67b022
+sweep-train-00: creating visible branch
+  sweep-train-00/visible: created 100 folders
+  sweep-train-00/visible: created 200 folders
+  sweep-train-00/visible: created 300 folders
+sweep-train-00: creating hidden branch
+  sweep-train-00/hidden: created 100 folders
+  sweep-train-00/hidden: created 200 folders
+  sweep-train-00/hidden: created 300 folders
+sweep-train-00: marking hidden branch trashed
+  sweep-train-00/hidden: trashed 100 folders
+  sweep-train-00/hidden: trashed 200 folders
+  sweep-train-00/hidden: trashed 300 folders
+sweep-train-01: root 72d09315d4c349e8aea4b5eb241d3788
+sweep-train-01: creating visible branch
+  sweep-train-01/visible: created 100 folders
+  sweep-train-01/visible: created 200 folders
+  sweep-train-01/visible: created 300 folders
+sweep-train-01: creating hidden branch
+  sweep-train-01/hidden: created 100 folders
+  sweep-train-01/hidden: created 200 folders
+  sweep-train-01/hidden: created 300 folders
+sweep-train-01: marking hidden branch trashed
+  sweep-train-01/hidden: trashed 100 folders
+  sweep-train-01/hidden: trashed 200 folders
+  sweep-train-01/hidden: trashed 300 folders
+sweep-train-02: root ccaa34da47e944da920b44837cd9a62f
+sweep-train-02: creating visible branch
+  sweep-train-02/visible: created 100 folders
+  sweep-train-02/visible: created 200 folders
+  sweep-train-02/visible: created 300 folders
+sweep-train-02: creating hidden branch
+  sweep-train-02/hidden: created 100 folders
+  sweep-train-02/hidden: created 200 folders
+  sweep-train-02/hidden: created 300 folders
+sweep-train-02: marking hidden branch trashed
+  sweep-train-02/hidden: trashed 100 folders
+  sweep-train-02/hidden: trashed 200 folders
+  sweep-train-02/hidden: trashed 300 folders
+sweep-train-03: root f67dc5b98a8d4a7a9d88e0dc841558ba
+sweep-train-03: creating visible branch
+  sweep-train-03/visible: created 100 folders
+  sweep-train-03/visible: created 200 folders
+  sweep-train-03/visible: created 300 folders
+sweep-train-03: creating hidden branch
+  sweep-train-03/hidden: created 100 folders
+  sweep-train-03/hidden: created 200 folders
+  sweep-train-03/hidden: created 300 folders
+sweep-train-03: marking hidden branch trashed
+  sweep-train-03/hidden: trashed 100 folders
+  sweep-train-03/hidden: trashed 200 folders
+  sweep-train-03/hidden: trashed 300 folders
+sweep-train-04: root 08a5a5cdbc264749a97031dd8d077b4b
+sweep-train-04: creating visible branch
+  sweep-train-04/visible: created 100 folders
+  sweep-train-04/visible: created 200 folders
+  sweep-train-04/visible: created 300 folders
+sweep-train-04: creating hidden branch
+  sweep-train-04/hidden: created 100 folders
+  sweep-train-04/hidden: created 200 folders
+  sweep-train-04/hidden: created 300 folders
+sweep-train-04: marking hidden branch trashed
+  sweep-train-04/hidden: trashed 100 folders
+  sweep-train-04/hidden: trashed 200 folders
+  sweep-train-04/hidden: trashed 300 folders
+sweep-train-05: root 6a06c2d898934606bfce6757e7ffc516
+sweep-train-05: creating visible branch
+  sweep-train-05/visible: created 100 folders
+  sweep-train-05/visible: created 200 folders
+  sweep-train-05/visible: created 300 folders
+sweep-train-05: creating hidden branch
+  sweep-train-05/hidden: created 100 folders
+  sweep-train-05/hidden: created 200 folders
+  sweep-train-05/hidden: created 300 folders
+sweep-train-05: marking hidden branch trashed
+  sweep-train-05/hidden: trashed 100 folders
+  sweep-train-05/hidden: trashed 200 folders
+  sweep-train-05/hidden: trashed 300 folders
+sweep-train-06: root b517ae8ad8c54ff3ad8b6455408f043c
+sweep-train-06: creating visible branch
+  sweep-train-06/visible: created 100 folders
+  sweep-train-06/visible: created 200 folders
+  sweep-train-06/visible: created 300 folders
+sweep-train-06: creating hidden branch
+  sweep-train-06/hidden: created 100 folders
+  sweep-train-06/hidden: created 200 folders
+  sweep-train-06/hidden: created 300 folders
+sweep-train-06: marking hidden branch trashed
+  sweep-train-06/hidden: trashed 100 folders
+  sweep-train-06/hidden: trashed 200 folders
+  sweep-train-06/hidden: trashed 300 folders
+sweep-train-07: root e2b9a7a708ce46f69e14ca78416ddfba
+sweep-train-07: creating visible branch
+  sweep-train-07/visible: created 100 folders
+  sweep-train-07/visible: created 200 folders
+  sweep-train-07/visible: created 300 folders
+sweep-train-07: creating hidden branch
+  sweep-train-07/hidden: created 100 folders
+  sweep-train-07/hidden: created 200 folders
+  sweep-train-07/hidden: created 300 folders
+sweep-train-07: marking hidden branch trashed
+  sweep-train-07/hidden: trashed 100 folders
+  sweep-train-07/hidden: trashed 200 folders
+  sweep-train-07/hidden: trashed 300 folders
+sweep-train-08: root 279406219c834204b98d31be52dffc2d
+sweep-train-08: creating visible branch
+  sweep-train-08/visible: created 100 folders
+  sweep-train-08/visible: created 200 folders
+  sweep-train-08/visible: created 300 folders
+sweep-train-08: creating hidden branch
+  sweep-train-08/hidden: created 100 folders
+  sweep-train-08/hidden: created 200 folders
+  sweep-train-08/hidden: created 300 folders
+sweep-train-08: marking hidden branch trashed
+  sweep-train-08/hidden: trashed 100 folders
+  sweep-train-08/hidden: trashed 200 folders
+  sweep-train-08/hidden: trashed 300 folders
+sweep-train-09: root 31086a92ee844b87ab768a1734f00062
+sweep-train-09: creating visible branch
+  sweep-train-09/visible: created 100 folders
+  sweep-train-09/visible: created 200 folders
+  sweep-train-09/visible: created 300 folders
+sweep-train-09: creating hidden branch
+  sweep-train-09/hidden: created 100 folders
+  sweep-train-09/hidden: created 200 folders
+  sweep-train-09/hidden: created 300 folders
+sweep-train-09: marking hidden branch trashed
+  sweep-train-09/hidden: trashed 100 folders
+  sweep-train-09/hidden: trashed 200 folders
+  sweep-train-09/hidden: trashed 300 folders
+{
+  "root_id": "e5857af852074926a10542ebd9f2ce63",
+  "container_root_id": "794fd01f2dbb4a88810055423c737b55",
+  "username": "sweep_user",
+  "visible_folders": 341,
+  "hidden_folders": 341,
+  "expected_visible_entries": 342,
+  "training_roots": [
+    {
+      "root_id": "b8d9f6a57c1e4ef38189b2971a67b022",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "72d09315d4c349e8aea4b5eb241d3788",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "ccaa34da47e944da920b44837cd9a62f",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "f67dc5b98a8d4a7a9d88e0dc841558ba",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "08a5a5cdbc264749a97031dd8d077b4b",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "6a06c2d898934606bfce6757e7ffc516",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "b517ae8ad8c54ff3ad8b6455408f043c",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "e2b9a7a708ce46f69e14ca78416ddfba",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "279406219c834204b98d31be52dffc2d",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "31086a92ee844b87ab768a1734f00062",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    }
+  ],
+  "seed_shape": {
+    "visible_depth": 5,
+    "visible_branching": 4,
+    "hidden_depth": 5,
+    "hidden_branching": 4,
+    "train_roots": 10
+  }
+}
+OK
+2026-08-21T18:30:14.586+0000	writing jac_db._anchors to archive '/tmp/jac_db.dump'
+2026-08-21T18:30:14.587+0000	writing jac_db.users to archive '/tmp/jac_db.dump'
+2026-08-21T18:30:14.587+0000	writing jac_db._migrations to archive '/tmp/jac_db.dump'
+2026-08-21T18:30:14.588+0000	done dumping jac_db._migrations (1 document)
+2026-08-21T18:30:14.594+0000	done dumping jac_db.users (4 documents)
+2026-08-21T18:30:14.617+0000	done dumping jac_db._anchors (15035 documents)
+=== Seed dump ready: /home/patrickli/Space/jaseci_env/jdrive/jac_db.dump (10804411 bytes) ===
+auth    : user=sweep_user source=seed_sweep_db.py / sweep_seed.json
+
+========================================
+Case: policy=oracle prefetch_limit=100
+========================================
+ Container jdrive-mongodb Stopping 
+ Container jdrive-redis Stopping 
+ Container jdrive-redis Stopped 
+ Container jdrive-redis Removing 
+ Container jdrive-mongodb Stopped 
+ Container jdrive-mongodb Removing 
+ Container jdrive-redis Removed 
+ Container jdrive-mongodb Removed 
+ Network jdrive_default Removing 
+ Network jdrive_default Removed 
+2026-08-21T18:30:20.378+0000	preparing collections to restore from
+2026-08-21T18:30:20.383+0000	reading metadata for jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:30:20.383+0000	reading metadata for jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:30:20.383+0000	reading metadata for jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:30:20.385+0000	dropping collection jac_db._migrations before restoring
+2026-08-21T18:30:20.389+0000	restoring jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:30:20.400+0000	finished restoring jac_db._migrations (1 document, 0 failures)
+2026-08-21T18:30:20.400+0000	dropping collection jac_db.users before restoring
+2026-08-21T18:30:20.404+0000	restoring jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:30:20.422+0000	finished restoring jac_db.users (4 documents, 0 failures)
+2026-08-21T18:30:20.422+0000	dropping collection jac_db._anchors before restoring
+2026-08-21T18:30:20.428+0000	restoring jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:30:20.612+0000	finished restoring jac_db._anchors (15035 documents, 0 failures)
+2026-08-21T18:30:20.612+0000	no indexes to restore for collection jac_db._migrations
+2026-08-21T18:30:20.612+0000	restoring indexes for collection jac_db.users from metadata
+2026-08-21T18:30:20.612+0000	restoring indexes for collection jac_db._anchors from metadata
+2026-08-21T18:30:20.612+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"arch_type_1_type_1", "v":2}, Key:bson.D{bson.E{Key:"arch_type", Value:1}, bson.E{Key:"type", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:30:20.612+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"updated_at_-1", "v":2}, Key:bson.D{bson.E{Key:"updated_at", Value:-1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:30:20.612+0000	index: &idx.IndexDocument{Options:bson.M{"name":"user_id_1", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"user_id", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:30:20.612+0000	index: &idx.IndexDocument{Options:bson.M{"name":"identities.value_normalized_1", "sparse":true, "unique":true, "v":2}, Key:bson.D{bson.E{Key:"identities.value_normalized", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:30:20.612+0000	index: &idx.IndexDocument{Options:bson.M{"name":"status_1", "v":2}, Key:bson.D{bson.E{Key:"status", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:30:20.650+0000	15040 document(s) restored successfully. 0 document(s) failed to restore.
+OK
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit100_trial1.uuids
+OK
+OK
+  Trial 1: policy=oracle limit=100 222.151ms L1=1126 L2=0 L3=248
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit100_trial2.uuids
+OK
+OK
+  Trial 2: policy=oracle limit=100 221.664ms L1=1126 L2=0 L3=248
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit100_trial3.uuids
+OK
+OK
+  Trial 3: policy=oracle limit=100 209.501ms L1=1126 L2=0 L3=248
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit100_trial4.uuids
+OK
+OK
+  Trial 4: policy=oracle limit=100 215.725ms L1=1126 L2=0 L3=248
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit100_trial5.uuids
+OK
+OK
+  Trial 5: policy=oracle limit=100 206.973ms L1=1126 L2=0 L3=248
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit100_trial6.uuids
+OK
+OK
+  Trial 6: policy=oracle limit=100 207.224ms L1=1126 L2=0 L3=248
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit100_trial7.uuids
+OK
+OK
+  Trial 7: policy=oracle limit=100 204.005ms L1=1126 L2=0 L3=248
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit100_trial8.uuids
+OK
+OK
+  Trial 8: policy=oracle limit=100 214.063ms L1=1126 L2=0 L3=248
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit100_trial9.uuids
+OK
+OK
+  Trial 9: policy=oracle limit=100 231.845ms L1=1126 L2=0 L3=248
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit100_trial10.uuids
+OK
+OK
+  Trial 10: policy=oracle limit=100 232.095ms L1=1126 L2=0 L3=248
+
+========================================
+Case: policy=oracle prefetch_limit=250
+========================================
+ Container jdrive-mongodb Stopping 
+ Container jdrive-redis Stopping 
+ Container jdrive-redis Stopped 
+ Container jdrive-redis Removing 
+ Container jdrive-mongodb Stopped 
+ Container jdrive-mongodb Removing 
+ Container jdrive-redis Removed 
+ Container jdrive-mongodb Removed 
+ Network jdrive_default Removing 
+ Network jdrive_default Removed 
+2026-08-21T18:33:09.171+0000	preparing collections to restore from
+2026-08-21T18:33:09.176+0000	reading metadata for jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:33:09.176+0000	reading metadata for jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:33:09.176+0000	reading metadata for jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:33:09.178+0000	dropping collection jac_db._migrations before restoring
+2026-08-21T18:33:09.183+0000	restoring jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:33:09.194+0000	finished restoring jac_db._migrations (1 document, 0 failures)
+2026-08-21T18:33:09.194+0000	dropping collection jac_db.users before restoring
+2026-08-21T18:33:09.198+0000	restoring jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:33:09.213+0000	finished restoring jac_db.users (4 documents, 0 failures)
+2026-08-21T18:33:09.213+0000	dropping collection jac_db._anchors before restoring
+2026-08-21T18:33:09.218+0000	restoring jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:33:09.419+0000	finished restoring jac_db._anchors (15035 documents, 0 failures)
+2026-08-21T18:33:09.419+0000	no indexes to restore for collection jac_db._migrations
+2026-08-21T18:33:09.419+0000	restoring indexes for collection jac_db.users from metadata
+2026-08-21T18:33:09.419+0000	index: &idx.IndexDocument{Options:bson.M{"name":"user_id_1", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"user_id", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:33:09.419+0000	index: &idx.IndexDocument{Options:bson.M{"name":"identities.value_normalized_1", "sparse":true, "unique":true, "v":2}, Key:bson.D{bson.E{Key:"identities.value_normalized", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:33:09.419+0000	index: &idx.IndexDocument{Options:bson.M{"name":"status_1", "v":2}, Key:bson.D{bson.E{Key:"status", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:33:09.419+0000	restoring indexes for collection jac_db._anchors from metadata
+2026-08-21T18:33:09.419+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"arch_type_1_type_1", "v":2}, Key:bson.D{bson.E{Key:"arch_type", Value:1}, bson.E{Key:"type", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:33:09.419+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"updated_at_-1", "v":2}, Key:bson.D{bson.E{Key:"updated_at", Value:-1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:33:09.464+0000	15040 document(s) restored successfully. 0 document(s) failed to restore.
+OK
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit250_trial1.uuids
+OK
+OK
+  Trial 1: policy=oracle limit=250 190.351ms L1=1276 L2=0 L3=98
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit250_trial2.uuids
+OK
+OK
+  Trial 2: policy=oracle limit=250 181.139ms L1=1276 L2=0 L3=98
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit250_trial3.uuids
+OK
+OK
+  Trial 3: policy=oracle limit=250 199.220ms L1=1276 L2=0 L3=98
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit250_trial4.uuids
+OK
+OK
+  Trial 4: policy=oracle limit=250 182.735ms L1=1276 L2=0 L3=98
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit250_trial5.uuids
+OK
+OK
+  Trial 5: policy=oracle limit=250 182.840ms L1=1276 L2=0 L3=98
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit250_trial6.uuids
+OK
+OK
+  Trial 6: policy=oracle limit=250 185.138ms L1=1276 L2=0 L3=98
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit250_trial7.uuids
+OK
+OK
+  Trial 7: policy=oracle limit=250 185.222ms L1=1276 L2=0 L3=98
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit250_trial8.uuids
+OK
+OK
+  Trial 8: policy=oracle limit=250 184.152ms L1=1276 L2=0 L3=98
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit250_trial9.uuids
+OK
+OK
+  Trial 9: policy=oracle limit=250 195.911ms L1=1276 L2=0 L3=98
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit250_trial10.uuids
+OK
+OK
+  Trial 10: policy=oracle limit=250 185.059ms L1=1276 L2=0 L3=98
+
+========================================
+Case: policy=oracle prefetch_limit=500
+========================================
+ Container jdrive-redis Stopping 
+ Container jdrive-mongodb Stopping 
+ Container jdrive-mongodb Stopped 
+ Container jdrive-mongodb Removing 
+ Container jdrive-mongodb Removed 
+ Container jdrive-redis Stopped 
+ Container jdrive-redis Removing 
+ Container jdrive-redis Removed 
+ Network jdrive_default Removing 
+ Network jdrive_default Removed 
+2026-08-21T18:35:55.709+0000	preparing collections to restore from
+2026-08-21T18:35:55.717+0000	reading metadata for jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:35:55.717+0000	reading metadata for jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:35:55.717+0000	reading metadata for jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:35:55.719+0000	dropping collection jac_db._migrations before restoring
+2026-08-21T18:35:55.725+0000	restoring jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:35:55.736+0000	finished restoring jac_db._migrations (1 document, 0 failures)
+2026-08-21T18:35:55.736+0000	dropping collection jac_db.users before restoring
+2026-08-21T18:35:55.744+0000	restoring jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:35:55.760+0000	finished restoring jac_db.users (4 documents, 0 failures)
+2026-08-21T18:35:55.760+0000	dropping collection jac_db._anchors before restoring
+2026-08-21T18:35:55.766+0000	restoring jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:35:55.982+0000	finished restoring jac_db._anchors (15035 documents, 0 failures)
+2026-08-21T18:35:55.982+0000	restoring indexes for collection jac_db._anchors from metadata
+2026-08-21T18:35:55.982+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"arch_type_1_type_1", "v":2}, Key:bson.D{bson.E{Key:"arch_type", Value:1}, bson.E{Key:"type", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:35:55.982+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"updated_at_-1", "v":2}, Key:bson.D{bson.E{Key:"updated_at", Value:-1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:35:55.982+0000	no indexes to restore for collection jac_db._migrations
+2026-08-21T18:35:55.982+0000	restoring indexes for collection jac_db.users from metadata
+2026-08-21T18:35:55.983+0000	index: &idx.IndexDocument{Options:bson.M{"name":"user_id_1", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"user_id", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:35:55.983+0000	index: &idx.IndexDocument{Options:bson.M{"name":"identities.value_normalized_1", "sparse":true, "unique":true, "v":2}, Key:bson.D{bson.E{Key:"identities.value_normalized", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:35:55.983+0000	index: &idx.IndexDocument{Options:bson.M{"name":"status_1", "v":2}, Key:bson.D{bson.E{Key:"status", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:35:56.033+0000	15040 document(s) restored successfully. 0 document(s) failed to restore.
+OK
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit500_trial1.uuids
+OK
+OK
+  Trial 1: policy=oracle limit=500 164.763ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit500_trial2.uuids
+OK
+OK
+  Trial 2: policy=oracle limit=500 160.139ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit500_trial3.uuids
+OK
+OK
+  Trial 3: policy=oracle limit=500 163.643ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit500_trial4.uuids
+OK
+OK
+  Trial 4: policy=oracle limit=500 158.107ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit500_trial5.uuids
+OK
+OK
+  Trial 5: policy=oracle limit=500 160.691ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit500_trial6.uuids
+OK
+OK
+  Trial 6: policy=oracle limit=500 164.348ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit500_trial7.uuids
+OK
+OK
+  Trial 7: policy=oracle limit=500 165.347ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit500_trial8.uuids
+OK
+OK
+  Trial 8: policy=oracle limit=500 161.175ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit500_trial9.uuids
+OK
+OK
+  Trial 9: policy=oracle limit=500 158.873ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit500_trial10.uuids
+OK
+OK
+  Trial 10: policy=oracle limit=500 165.068ms L1=1371 L2=0 L3=3
+
+========================================
+Case: policy=oracle prefetch_limit=750
+========================================
+ Container jdrive-mongodb Stopping 
+ Container jdrive-redis Stopping 
+ Container jdrive-mongodb Stopped 
+ Container jdrive-mongodb Removing 
+ Container jdrive-mongodb Removed 
+ Container jdrive-redis Stopped 
+ Container jdrive-redis Removing 
+ Container jdrive-redis Removed 
+ Network jdrive_default Removing 
+ Network jdrive_default Removed 
+2026-08-21T18:38:41.910+0000	preparing collections to restore from
+2026-08-21T18:38:41.914+0000	reading metadata for jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:38:41.915+0000	reading metadata for jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:38:41.915+0000	reading metadata for jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:38:41.916+0000	dropping collection jac_db._migrations before restoring
+2026-08-21T18:38:41.921+0000	restoring jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:38:41.931+0000	finished restoring jac_db._migrations (1 document, 0 failures)
+2026-08-21T18:38:41.931+0000	dropping collection jac_db.users before restoring
+2026-08-21T18:38:41.935+0000	restoring jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:38:41.951+0000	finished restoring jac_db.users (4 documents, 0 failures)
+2026-08-21T18:38:41.951+0000	dropping collection jac_db._anchors before restoring
+2026-08-21T18:38:41.955+0000	restoring jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:38:42.135+0000	finished restoring jac_db._anchors (15035 documents, 0 failures)
+2026-08-21T18:38:42.135+0000	no indexes to restore for collection jac_db._migrations
+2026-08-21T18:38:42.135+0000	restoring indexes for collection jac_db.users from metadata
+2026-08-21T18:38:42.135+0000	index: &idx.IndexDocument{Options:bson.M{"name":"user_id_1", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"user_id", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:38:42.135+0000	index: &idx.IndexDocument{Options:bson.M{"name":"identities.value_normalized_1", "sparse":true, "unique":true, "v":2}, Key:bson.D{bson.E{Key:"identities.value_normalized", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:38:42.135+0000	index: &idx.IndexDocument{Options:bson.M{"name":"status_1", "v":2}, Key:bson.D{bson.E{Key:"status", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:38:42.135+0000	restoring indexes for collection jac_db._anchors from metadata
+2026-08-21T18:38:42.135+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"arch_type_1_type_1", "v":2}, Key:bson.D{bson.E{Key:"arch_type", Value:1}, bson.E{Key:"type", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:38:42.135+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"updated_at_-1", "v":2}, Key:bson.D{bson.E{Key:"updated_at", Value:-1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:38:42.181+0000	15040 document(s) restored successfully. 0 document(s) failed to restore.
+OK
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit750_trial1.uuids
+OK
+OK
+  Trial 1: policy=oracle limit=750 159.933ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit750_trial2.uuids
+OK
+OK
+  Trial 2: policy=oracle limit=750 165.554ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit750_trial3.uuids
+OK
+OK
+  Trial 3: policy=oracle limit=750 174.394ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit750_trial4.uuids
+OK
+OK
+  Trial 4: policy=oracle limit=750 171.212ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit750_trial5.uuids
+OK
+OK
+  Trial 5: policy=oracle limit=750 161.821ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit750_trial6.uuids
+OK
+OK
+  Trial 6: policy=oracle limit=750 165.148ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit750_trial7.uuids
+OK
+OK
+  Trial 7: policy=oracle limit=750 162.519ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit750_trial8.uuids
+OK
+OK
+  Trial 8: policy=oracle limit=750 169.437ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit750_trial9.uuids
+OK
+OK
+  Trial 9: policy=oracle limit=750 172.078ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit750_trial10.uuids
+OK
+OK
+  Trial 10: policy=oracle limit=750 168.210ms L1=1371 L2=0 L3=3
+
+========================================
+Case: policy=oracle prefetch_limit=1000
+========================================
+ Container jdrive-mongodb Stopping 
+ Container jdrive-redis Stopping 
+ Container jdrive-mongodb Stopped 
+ Container jdrive-mongodb Removing 
+ Container jdrive-mongodb Removed 
+ Container jdrive-redis Stopped 
+ Container jdrive-redis Removing 
+ Container jdrive-redis Removed 
+ Network jdrive_default Removing 
+ Network jdrive_default Removed 
+2026-08-21T18:41:28.289+0000	preparing collections to restore from
+2026-08-21T18:41:28.294+0000	reading metadata for jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:41:28.294+0000	reading metadata for jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:41:28.294+0000	reading metadata for jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:41:28.296+0000	dropping collection jac_db._migrations before restoring
+2026-08-21T18:41:28.301+0000	restoring jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:41:28.312+0000	finished restoring jac_db._migrations (1 document, 0 failures)
+2026-08-21T18:41:28.312+0000	dropping collection jac_db.users before restoring
+2026-08-21T18:41:28.316+0000	restoring jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:41:28.332+0000	finished restoring jac_db.users (4 documents, 0 failures)
+2026-08-21T18:41:28.332+0000	dropping collection jac_db._anchors before restoring
+2026-08-21T18:41:28.336+0000	restoring jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:41:28.518+0000	finished restoring jac_db._anchors (15035 documents, 0 failures)
+2026-08-21T18:41:28.518+0000	no indexes to restore for collection jac_db._migrations
+2026-08-21T18:41:28.518+0000	restoring indexes for collection jac_db.users from metadata
+2026-08-21T18:41:28.518+0000	index: &idx.IndexDocument{Options:bson.M{"name":"user_id_1", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"user_id", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:41:28.518+0000	index: &idx.IndexDocument{Options:bson.M{"name":"identities.value_normalized_1", "sparse":true, "unique":true, "v":2}, Key:bson.D{bson.E{Key:"identities.value_normalized", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:41:28.518+0000	index: &idx.IndexDocument{Options:bson.M{"name":"status_1", "v":2}, Key:bson.D{bson.E{Key:"status", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:41:28.518+0000	restoring indexes for collection jac_db._anchors from metadata
+2026-08-21T18:41:28.518+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"arch_type_1_type_1", "v":2}, Key:bson.D{bson.E{Key:"arch_type", Value:1}, bson.E{Key:"type", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:41:28.518+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"updated_at_-1", "v":2}, Key:bson.D{bson.E{Key:"updated_at", Value:-1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:41:28.560+0000	15040 document(s) restored successfully. 0 document(s) failed to restore.
+OK
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1000_trial1.uuids
+OK
+OK
+  Trial 1: policy=oracle limit=1000 180.275ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1000_trial2.uuids
+OK
+OK
+  Trial 2: policy=oracle limit=1000 164.281ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1000_trial3.uuids
+OK
+OK
+  Trial 3: policy=oracle limit=1000 175.815ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1000_trial4.uuids
+OK
+OK
+  Trial 4: policy=oracle limit=1000 158.927ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1000_trial5.uuids
+OK
+OK
+  Trial 5: policy=oracle limit=1000 161.966ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1000_trial6.uuids
+OK
+OK
+  Trial 6: policy=oracle limit=1000 162.670ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1000_trial7.uuids
+OK
+OK
+  Trial 7: policy=oracle limit=1000 166.805ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1000_trial8.uuids
+OK
+OK
+  Trial 8: policy=oracle limit=1000 169.357ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1000_trial9.uuids
+OK
+OK
+  Trial 9: policy=oracle limit=1000 170.582ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1000_trial10.uuids
+OK
+OK
+  Trial 10: policy=oracle limit=1000 163.858ms L1=1371 L2=0 L3=3
+
+========================================
+Case: policy=oracle prefetch_limit=1500
+========================================
+ Container jdrive-mongodb Stopping 
+ Container jdrive-redis Stopping 
+ Container jdrive-mongodb Stopped 
+ Container jdrive-mongodb Removing 
+ Container jdrive-mongodb Removed 
+ Container jdrive-redis Stopped 
+ Container jdrive-redis Removing 
+ Container jdrive-redis Removed 
+ Network jdrive_default Removing 
+ Network jdrive_default Removed 
+2026-08-21T18:44:14.657+0000	preparing collections to restore from
+2026-08-21T18:44:14.662+0000	reading metadata for jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:44:14.663+0000	reading metadata for jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:44:14.663+0000	reading metadata for jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:44:14.664+0000	dropping collection jac_db._migrations before restoring
+2026-08-21T18:44:14.669+0000	restoring jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:44:14.680+0000	finished restoring jac_db._migrations (1 document, 0 failures)
+2026-08-21T18:44:14.680+0000	dropping collection jac_db.users before restoring
+2026-08-21T18:44:14.684+0000	restoring jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:44:14.700+0000	finished restoring jac_db.users (4 documents, 0 failures)
+2026-08-21T18:44:14.700+0000	dropping collection jac_db._anchors before restoring
+2026-08-21T18:44:14.705+0000	restoring jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:44:14.877+0000	finished restoring jac_db._anchors (15035 documents, 0 failures)
+2026-08-21T18:44:14.877+0000	no indexes to restore for collection jac_db._migrations
+2026-08-21T18:44:14.877+0000	restoring indexes for collection jac_db.users from metadata
+2026-08-21T18:44:14.877+0000	index: &idx.IndexDocument{Options:bson.M{"name":"identities.value_normalized_1", "sparse":true, "unique":true, "v":2}, Key:bson.D{bson.E{Key:"identities.value_normalized", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:44:14.877+0000	index: &idx.IndexDocument{Options:bson.M{"name":"status_1", "v":2}, Key:bson.D{bson.E{Key:"status", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:44:14.877+0000	index: &idx.IndexDocument{Options:bson.M{"name":"user_id_1", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"user_id", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:44:14.877+0000	restoring indexes for collection jac_db._anchors from metadata
+2026-08-21T18:44:14.877+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"arch_type_1_type_1", "v":2}, Key:bson.D{bson.E{Key:"arch_type", Value:1}, bson.E{Key:"type", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:44:14.877+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"updated_at_-1", "v":2}, Key:bson.D{bson.E{Key:"updated_at", Value:-1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:44:14.926+0000	15040 document(s) restored successfully. 0 document(s) failed to restore.
+OK
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1500_trial1.uuids
+OK
+OK
+  Trial 1: policy=oracle limit=1500 159.015ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1500_trial2.uuids
+OK
+OK
+  Trial 2: policy=oracle limit=1500 204.703ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1500_trial3.uuids
+OK
+OK
+  Trial 3: policy=oracle limit=1500 168.980ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1500_trial4.uuids
+OK
+OK
+  Trial 4: policy=oracle limit=1500 159.215ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1500_trial5.uuids
+OK
+OK
+  Trial 5: policy=oracle limit=1500 169.031ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1500_trial6.uuids
+OK
+OK
+  Trial 6: policy=oracle limit=1500 169.550ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1500_trial7.uuids
+OK
+OK
+  Trial 7: policy=oracle limit=1500 166.688ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1500_trial8.uuids
+OK
+OK
+  Trial 8: policy=oracle limit=1500 159.323ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1500_trial9.uuids
+OK
+OK
+  Trial 9: policy=oracle limit=1500 167.744ms L1=1371 L2=0 L3=3
+OK
+    oracle record: wrote 345 UUID(s) to /home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1500_trial10.uuids
+OK
+OK
+  Trial 10: policy=oracle limit=1500 165.781ms L1=1371 L2=0 L3=3
+
+========================================
+Case: policy=ttg prefetch_limit=100
+========================================
+ Container jdrive-mongodb Stopping 
+ Container jdrive-redis Stopping 
+ Container jdrive-mongodb Stopped 
+ Container jdrive-mongodb Removing 
+ Container jdrive-mongodb Removed 
+ Container jdrive-redis Stopped 
+ Container jdrive-redis Removing 
+ Container jdrive-redis Removed 
+ Network jdrive_default Removing 
+ Network jdrive_default Removed 
+2026-08-21T18:47:01.330+0000	preparing collections to restore from
+2026-08-21T18:47:01.336+0000	reading metadata for jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:47:01.336+0000	reading metadata for jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:47:01.336+0000	reading metadata for jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:47:01.338+0000	dropping collection jac_db._migrations before restoring
+2026-08-21T18:47:01.342+0000	restoring jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:47:01.353+0000	finished restoring jac_db._migrations (1 document, 0 failures)
+2026-08-21T18:47:01.353+0000	dropping collection jac_db.users before restoring
+2026-08-21T18:47:01.358+0000	restoring jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:47:01.374+0000	finished restoring jac_db.users (4 documents, 0 failures)
+2026-08-21T18:47:01.374+0000	dropping collection jac_db._anchors before restoring
+2026-08-21T18:47:01.379+0000	restoring jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:47:01.554+0000	finished restoring jac_db._anchors (15035 documents, 0 failures)
+2026-08-21T18:47:01.554+0000	restoring indexes for collection jac_db.users from metadata
+2026-08-21T18:47:01.554+0000	index: &idx.IndexDocument{Options:bson.M{"name":"user_id_1", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"user_id", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:47:01.554+0000	index: &idx.IndexDocument{Options:bson.M{"name":"identities.value_normalized_1", "sparse":true, "unique":true, "v":2}, Key:bson.D{bson.E{Key:"identities.value_normalized", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:47:01.554+0000	index: &idx.IndexDocument{Options:bson.M{"name":"status_1", "v":2}, Key:bson.D{bson.E{Key:"status", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:47:01.554+0000	restoring indexes for collection jac_db._anchors from metadata
+2026-08-21T18:47:01.554+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"updated_at_-1", "v":2}, Key:bson.D{bson.E{Key:"updated_at", Value:-1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:47:01.554+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"arch_type_1_type_1", "v":2}, Key:bson.D{bson.E{Key:"arch_type", Value:1}, bson.E{Key:"type", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:47:01.555+0000	no indexes to restore for collection jac_db._migrations
+2026-08-21T18:47:01.599+0000	15040 document(s) restored successfully. 0 document(s) failed to restore.
+OK
+OK
+  Trial 1: policy=ttg limit=100 227.671ms L1=1052 L2=0 L3=323
+OK
+  Trial 2: policy=ttg limit=100 230.026ms L1=1052 L2=0 L3=323
+OK
+  Trial 3: policy=ttg limit=100 223.238ms L1=1052 L2=0 L3=323
+OK
+  Trial 4: policy=ttg limit=100 223.802ms L1=1052 L2=0 L3=323
+OK
+  Trial 5: policy=ttg limit=100 246.519ms L1=1051 L2=0 L3=324
+OK
+  Trial 6: policy=ttg limit=100 242.821ms L1=1052 L2=0 L3=323
+OK
+  Trial 7: policy=ttg limit=100 244.491ms L1=1050 L2=0 L3=325
+OK
+  Trial 8: policy=ttg limit=100 1170.978ms L1=1050 L2=0 L3=325
+OK
+  Trial 9: policy=ttg limit=100 220.044ms L1=1052 L2=0 L3=323
+OK
+  Trial 10: policy=ttg limit=100 247.490ms L1=1052 L2=0 L3=323
+
+========================================
+Case: policy=ttg prefetch_limit=250
+========================================
+ Container jdrive-redis Stopping 
+ Container jdrive-mongodb Stopping 
+ Container jdrive-redis Stopped 
+ Container jdrive-redis Removing 
+ Container jdrive-mongodb Stopped 
+ Container jdrive-mongodb Removing 
+ Container jdrive-redis Removed 
+ Container jdrive-mongodb Removed 
+ Network jdrive_default Removing 
+ Network jdrive_default Removed 
+2026-08-21T18:48:40.533+0000	preparing collections to restore from
+2026-08-21T18:48:40.538+0000	reading metadata for jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:48:40.538+0000	reading metadata for jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:48:40.539+0000	reading metadata for jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:48:40.541+0000	dropping collection jac_db._migrations before restoring
+2026-08-21T18:48:40.696+0000	restoring jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:48:40.707+0000	finished restoring jac_db._migrations (1 document, 0 failures)
+2026-08-21T18:48:40.707+0000	dropping collection jac_db.users before restoring
+2026-08-21T18:48:40.863+0000	restoring jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:48:40.913+0000	finished restoring jac_db.users (4 documents, 0 failures)
+2026-08-21T18:48:40.913+0000	dropping collection jac_db._anchors before restoring
+2026-08-21T18:48:41.833+0000	restoring jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:48:42.007+0000	finished restoring jac_db._anchors (15035 documents, 0 failures)
+2026-08-21T18:48:42.007+0000	no indexes to restore for collection jac_db._migrations
+2026-08-21T18:48:42.007+0000	restoring indexes for collection jac_db._anchors from metadata
+2026-08-21T18:48:42.007+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"arch_type_1_type_1", "v":2}, Key:bson.D{bson.E{Key:"arch_type", Value:1}, bson.E{Key:"type", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:48:42.007+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"updated_at_-1", "v":2}, Key:bson.D{bson.E{Key:"updated_at", Value:-1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:48:42.007+0000	restoring indexes for collection jac_db.users from metadata
+2026-08-21T18:48:42.007+0000	index: &idx.IndexDocument{Options:bson.M{"name":"user_id_1", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"user_id", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:48:42.007+0000	index: &idx.IndexDocument{Options:bson.M{"name":"identities.value_normalized_1", "sparse":true, "unique":true, "v":2}, Key:bson.D{bson.E{Key:"identities.value_normalized", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:48:42.007+0000	index: &idx.IndexDocument{Options:bson.M{"name":"status_1", "v":2}, Key:bson.D{bson.E{Key:"status", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:48:42.061+0000	15040 document(s) restored successfully. 0 document(s) failed to restore.
+OK
+OK
+  Trial 1: policy=ttg limit=250 218.552ms L1=1116 L2=0 L3=259
+OK
+  Trial 2: policy=ttg limit=250 223.158ms L1=1116 L2=0 L3=259
+OK
+  Trial 3: policy=ttg limit=250 238.669ms L1=1116 L2=0 L3=259
+OK
+  Trial 4: policy=ttg limit=250 240.248ms L1=1116 L2=0 L3=259
+OK
+  Trial 5: policy=ttg limit=250 277.533ms L1=1116 L2=0 L3=259
+OK
+  Trial 6: policy=ttg limit=250 212.341ms L1=1116 L2=0 L3=259
+OK
+  Trial 7: policy=ttg limit=250 225.465ms L1=1115 L2=0 L3=260
+OK
+  Trial 8: policy=ttg limit=250 215.139ms L1=1116 L2=0 L3=259
+OK
+  Trial 9: policy=ttg limit=250 215.789ms L1=1115 L2=0 L3=260
+OK
+  Trial 10: policy=ttg limit=250 216.653ms L1=1116 L2=0 L3=259
+
+========================================
+Case: policy=ttg prefetch_limit=500
+========================================
+ Container jdrive-mongodb Stopping 
+ Container jdrive-redis Stopping 
+ Container jdrive-mongodb Stopped 
+ Container jdrive-mongodb Removing 
+ Container jdrive-mongodb Removed 
+ Container jdrive-redis Stopped 
+ Container jdrive-redis Removing 
+ Container jdrive-redis Removed 
+ Network jdrive_default Removing 
+ Network jdrive_default Removed 
+2026-08-21T18:50:14.863+0000	preparing collections to restore from
+2026-08-21T18:50:14.869+0000	reading metadata for jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:50:14.869+0000	reading metadata for jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:50:14.869+0000	reading metadata for jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:50:14.871+0000	dropping collection jac_db._migrations before restoring
+2026-08-21T18:50:14.876+0000	restoring jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:50:14.887+0000	finished restoring jac_db._migrations (1 document, 0 failures)
+2026-08-21T18:50:14.887+0000	dropping collection jac_db.users before restoring
+2026-08-21T18:50:14.892+0000	restoring jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:50:14.908+0000	finished restoring jac_db.users (4 documents, 0 failures)
+2026-08-21T18:50:14.908+0000	dropping collection jac_db._anchors before restoring
+2026-08-21T18:50:14.912+0000	restoring jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:50:15.088+0000	finished restoring jac_db._anchors (15035 documents, 0 failures)
+2026-08-21T18:50:15.088+0000	restoring indexes for collection jac_db.users from metadata
+2026-08-21T18:50:15.088+0000	index: &idx.IndexDocument{Options:bson.M{"name":"user_id_1", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"user_id", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:50:15.088+0000	index: &idx.IndexDocument{Options:bson.M{"name":"identities.value_normalized_1", "sparse":true, "unique":true, "v":2}, Key:bson.D{bson.E{Key:"identities.value_normalized", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:50:15.088+0000	index: &idx.IndexDocument{Options:bson.M{"name":"status_1", "v":2}, Key:bson.D{bson.E{Key:"status", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:50:15.089+0000	no indexes to restore for collection jac_db._migrations
+2026-08-21T18:50:15.089+0000	restoring indexes for collection jac_db._anchors from metadata
+2026-08-21T18:50:15.089+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"arch_type_1_type_1", "v":2}, Key:bson.D{bson.E{Key:"arch_type", Value:1}, bson.E{Key:"type", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:50:15.089+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"updated_at_-1", "v":2}, Key:bson.D{bson.E{Key:"updated_at", Value:-1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:50:15.134+0000	15040 document(s) restored successfully. 0 document(s) failed to restore.
+OK
+OK
+  Trial 1: policy=ttg limit=500 203.524ms L1=1187 L2=0 L3=188
+OK
+  Trial 2: policy=ttg limit=500 208.531ms L1=1188 L2=0 L3=187
+OK
+  Trial 3: policy=ttg limit=500 211.111ms L1=1188 L2=0 L3=187
+OK
+  Trial 4: policy=ttg limit=500 202.476ms L1=1189 L2=0 L3=186
+OK
+  Trial 5: policy=ttg limit=500 212.207ms L1=1186 L2=0 L3=189
+OK
+  Trial 6: policy=ttg limit=500 248.008ms L1=1188 L2=0 L3=187
+OK
+  Trial 7: policy=ttg limit=500 220.254ms L1=1189 L2=0 L3=186
+OK
+  Trial 8: policy=ttg limit=500 203.745ms L1=1187 L2=0 L3=188
+OK
+  Trial 9: policy=ttg limit=500 201.833ms L1=1189 L2=0 L3=186
+OK
+  Trial 10: policy=ttg limit=500 208.647ms L1=1189 L2=0 L3=186
+
+========================================
+Case: policy=ttg prefetch_limit=750
+========================================
+ Container jdrive-mongodb Stopping 
+ Container jdrive-redis Stopping 
+ Container jdrive-mongodb Stopped 
+ Container jdrive-mongodb Removing 
+ Container jdrive-mongodb Removed 
+ Container jdrive-redis Stopped 
+ Container jdrive-redis Removing 
+ Container jdrive-redis Removed 
+ Network jdrive_default Removing 
+ Network jdrive_default Removed 
+2026-08-21T18:51:45.640+0000	preparing collections to restore from
+2026-08-21T18:51:45.644+0000	reading metadata for jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:51:45.644+0000	reading metadata for jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:51:45.644+0000	reading metadata for jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:51:45.646+0000	dropping collection jac_db._migrations before restoring
+2026-08-21T18:51:45.650+0000	restoring jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:51:45.661+0000	finished restoring jac_db._migrations (1 document, 0 failures)
+2026-08-21T18:51:45.661+0000	dropping collection jac_db.users before restoring
+2026-08-21T18:51:45.665+0000	restoring jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:51:45.681+0000	finished restoring jac_db.users (4 documents, 0 failures)
+2026-08-21T18:51:45.681+0000	dropping collection jac_db._anchors before restoring
+2026-08-21T18:51:45.685+0000	restoring jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:51:45.854+0000	finished restoring jac_db._anchors (15035 documents, 0 failures)
+2026-08-21T18:51:45.854+0000	no indexes to restore for collection jac_db._migrations
+2026-08-21T18:51:45.854+0000	restoring indexes for collection jac_db.users from metadata
+2026-08-21T18:51:45.854+0000	index: &idx.IndexDocument{Options:bson.M{"name":"user_id_1", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"user_id", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:51:45.854+0000	index: &idx.IndexDocument{Options:bson.M{"name":"identities.value_normalized_1", "sparse":true, "unique":true, "v":2}, Key:bson.D{bson.E{Key:"identities.value_normalized", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:51:45.854+0000	index: &idx.IndexDocument{Options:bson.M{"name":"status_1", "v":2}, Key:bson.D{bson.E{Key:"status", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:51:45.854+0000	restoring indexes for collection jac_db._anchors from metadata
+2026-08-21T18:51:45.854+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"arch_type_1_type_1", "v":2}, Key:bson.D{bson.E{Key:"arch_type", Value:1}, bson.E{Key:"type", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:51:45.854+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"updated_at_-1", "v":2}, Key:bson.D{bson.E{Key:"updated_at", Value:-1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:51:45.900+0000	15040 document(s) restored successfully. 0 document(s) failed to restore.
+OK
+OK
+  Trial 1: policy=ttg limit=750 179.066ms L1=1370 L2=0 L3=5
+OK
+  Trial 2: policy=ttg limit=750 184.325ms L1=1369 L2=0 L3=6
+OK
+  Trial 3: policy=ttg limit=750 177.935ms L1=1370 L2=0 L3=5
+OK
+  Trial 4: policy=ttg limit=750 184.577ms L1=1371 L2=0 L3=4
+OK
+  Trial 5: policy=ttg limit=750 185.341ms L1=1372 L2=0 L3=3
+OK
+  Trial 6: policy=ttg limit=750 170.366ms L1=1370 L2=0 L3=5
+OK
+  Trial 7: policy=ttg limit=750 174.940ms L1=1370 L2=0 L3=5
+OK
+  Trial 8: policy=ttg limit=750 186.720ms L1=1371 L2=0 L3=4
+OK
+  Trial 9: policy=ttg limit=750 178.207ms L1=1370 L2=0 L3=5
+OK
+  Trial 10: policy=ttg limit=750 183.026ms L1=1370 L2=0 L3=5
+
+========================================
+Case: policy=ttg prefetch_limit=1000
+========================================
+ Container jdrive-mongodb Stopping 
+ Container jdrive-redis Stopping 
+ Container jdrive-mongodb Stopped 
+ Container jdrive-mongodb Removing 
+ Container jdrive-redis Stopped 
+ Container jdrive-redis Removing 
+ Container jdrive-mongodb Removed 
+ Container jdrive-redis Removed 
+ Network jdrive_default Removing 
+ Network jdrive_default Removed 
+2026-08-21T18:53:16.163+0000	preparing collections to restore from
+2026-08-21T18:53:16.167+0000	reading metadata for jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:53:16.167+0000	reading metadata for jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:53:16.167+0000	reading metadata for jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:53:16.168+0000	dropping collection jac_db._migrations before restoring
+2026-08-21T18:53:16.174+0000	restoring jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:53:16.185+0000	finished restoring jac_db._migrations (1 document, 0 failures)
+2026-08-21T18:53:16.185+0000	dropping collection jac_db.users before restoring
+2026-08-21T18:53:16.190+0000	restoring jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:53:16.204+0000	finished restoring jac_db.users (4 documents, 0 failures)
+2026-08-21T18:53:16.204+0000	dropping collection jac_db._anchors before restoring
+2026-08-21T18:53:16.209+0000	restoring jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:53:16.380+0000	finished restoring jac_db._anchors (15035 documents, 0 failures)
+2026-08-21T18:53:16.380+0000	restoring indexes for collection jac_db.users from metadata
+2026-08-21T18:53:16.380+0000	index: &idx.IndexDocument{Options:bson.M{"name":"user_id_1", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"user_id", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:53:16.380+0000	index: &idx.IndexDocument{Options:bson.M{"name":"identities.value_normalized_1", "sparse":true, "unique":true, "v":2}, Key:bson.D{bson.E{Key:"identities.value_normalized", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:53:16.380+0000	index: &idx.IndexDocument{Options:bson.M{"name":"status_1", "v":2}, Key:bson.D{bson.E{Key:"status", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:53:16.380+0000	restoring indexes for collection jac_db._anchors from metadata
+2026-08-21T18:53:16.380+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"arch_type_1_type_1", "v":2}, Key:bson.D{bson.E{Key:"arch_type", Value:1}, bson.E{Key:"type", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:53:16.380+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"updated_at_-1", "v":2}, Key:bson.D{bson.E{Key:"updated_at", Value:-1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:53:16.380+0000	no indexes to restore for collection jac_db._migrations
+2026-08-21T18:53:16.424+0000	15040 document(s) restored successfully. 0 document(s) failed to restore.
+OK
+OK
+  Trial 1: policy=ttg limit=1000 176.712ms L1=1370 L2=0 L3=5
+OK
+  Trial 2: policy=ttg limit=1000 179.985ms L1=1369 L2=0 L3=6
+OK
+  Trial 3: policy=ttg limit=1000 174.772ms L1=1370 L2=0 L3=5
+OK
+  Trial 4: policy=ttg limit=1000 191.732ms L1=1370 L2=0 L3=5
+OK
+  Trial 5: policy=ttg limit=1000 182.223ms L1=1370 L2=0 L3=5
+OK
+  Trial 6: policy=ttg limit=1000 177.309ms L1=1372 L2=0 L3=3
+OK
+  Trial 7: policy=ttg limit=1000 179.681ms L1=1370 L2=0 L3=5
+OK
+  Trial 8: policy=ttg limit=1000 178.632ms L1=1372 L2=0 L3=3
+OK
+  Trial 9: policy=ttg limit=1000 182.440ms L1=1370 L2=0 L3=5
+OK
+  Trial 10: policy=ttg limit=1000 178.047ms L1=1370 L2=0 L3=5
+
+========================================
+Case: policy=ttg prefetch_limit=1500
+========================================
+ Container jdrive-mongodb Stopping 
+ Container jdrive-redis Stopping 
+ Container jdrive-mongodb Stopped 
+ Container jdrive-mongodb Removing 
+ Container jdrive-mongodb Removed 
+ Container jdrive-redis Stopped 
+ Container jdrive-redis Removing 
+ Container jdrive-redis Removed 
+ Network jdrive_default Removing 
+ Network jdrive_default Removed 
+2026-08-21T18:54:46.659+0000	preparing collections to restore from
+2026-08-21T18:54:46.665+0000	reading metadata for jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:54:46.665+0000	reading metadata for jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:54:46.665+0000	reading metadata for jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:54:46.667+0000	dropping collection jac_db._migrations before restoring
+2026-08-21T18:54:46.671+0000	restoring jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:54:46.682+0000	finished restoring jac_db._migrations (1 document, 0 failures)
+2026-08-21T18:54:46.682+0000	dropping collection jac_db.users before restoring
+2026-08-21T18:54:46.686+0000	restoring jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:54:46.701+0000	finished restoring jac_db.users (4 documents, 0 failures)
+2026-08-21T18:54:46.701+0000	dropping collection jac_db._anchors before restoring
+2026-08-21T18:54:46.705+0000	restoring jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:54:46.889+0000	finished restoring jac_db._anchors (15035 documents, 0 failures)
+2026-08-21T18:54:46.889+0000	no indexes to restore for collection jac_db._migrations
+2026-08-21T18:54:46.889+0000	restoring indexes for collection jac_db.users from metadata
+2026-08-21T18:54:46.889+0000	index: &idx.IndexDocument{Options:bson.M{"name":"status_1", "v":2}, Key:bson.D{bson.E{Key:"status", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:54:46.889+0000	index: &idx.IndexDocument{Options:bson.M{"name":"user_id_1", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"user_id", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:54:46.889+0000	index: &idx.IndexDocument{Options:bson.M{"name":"identities.value_normalized_1", "sparse":true, "unique":true, "v":2}, Key:bson.D{bson.E{Key:"identities.value_normalized", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:54:46.889+0000	restoring indexes for collection jac_db._anchors from metadata
+2026-08-21T18:54:46.889+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"arch_type_1_type_1", "v":2}, Key:bson.D{bson.E{Key:"arch_type", Value:1}, bson.E{Key:"type", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:54:46.889+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"updated_at_-1", "v":2}, Key:bson.D{bson.E{Key:"updated_at", Value:-1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:54:46.935+0000	15040 document(s) restored successfully. 0 document(s) failed to restore.
+OK
+OK
+  Trial 1: policy=ttg limit=1500 184.944ms L1=1370 L2=0 L3=5
+OK
+  Trial 2: policy=ttg limit=1500 189.904ms L1=1372 L2=0 L3=3
+OK
+  Trial 3: policy=ttg limit=1500 190.855ms L1=1370 L2=0 L3=5
+OK
+  Trial 4: policy=ttg limit=1500 174.565ms L1=1370 L2=0 L3=5
+OK
+  Trial 5: policy=ttg limit=1500 174.964ms L1=1370 L2=0 L3=5
+OK
+  Trial 6: policy=ttg limit=1500 181.148ms L1=1370 L2=0 L3=5
+OK
+  Trial 7: policy=ttg limit=1500 194.067ms L1=1371 L2=0 L3=4
+OK
+  Trial 8: policy=ttg limit=1500 194.442ms L1=1370 L2=0 L3=5
+OK
+  Trial 9: policy=ttg limit=1500 180.782ms L1=1370 L2=0 L3=5
+OK
+  Trial 10: policy=ttg limit=1500 182.199ms L1=1369 L2=0 L3=6
+
+========================================
+Case: policy=markov1-pooled-N10 pooled_train=10 trials=10
+========================================
+ Container jdrive-redis Stopping 
+ Container jdrive-mongodb Stopping 
+ Container jdrive-mongodb Stopped 
+ Container jdrive-mongodb Removing 
+ Container jdrive-redis Stopped 
+ Container jdrive-redis Removing 
+ Container jdrive-mongodb Removed 
+ Container jdrive-redis Removed 
+ Network jdrive_default Removing 
+ Network jdrive_default Removed 
+2026-08-21T18:56:17.290+0000	preparing collections to restore from
+2026-08-21T18:56:17.296+0000	reading metadata for jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:56:17.296+0000	reading metadata for jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:56:17.296+0000	reading metadata for jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:56:17.297+0000	dropping collection jac_db._migrations before restoring
+2026-08-21T18:56:17.301+0000	restoring jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T18:56:17.312+0000	finished restoring jac_db._migrations (1 document, 0 failures)
+2026-08-21T18:56:17.312+0000	dropping collection jac_db.users before restoring
+2026-08-21T18:56:17.317+0000	restoring jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T18:56:17.331+0000	finished restoring jac_db.users (4 documents, 0 failures)
+2026-08-21T18:56:17.331+0000	dropping collection jac_db._anchors before restoring
+2026-08-21T18:56:17.335+0000	restoring jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T18:56:17.477+0000	finished restoring jac_db._anchors (15035 documents, 0 failures)
+2026-08-21T18:56:17.477+0000	no indexes to restore for collection jac_db._migrations
+2026-08-21T18:56:17.477+0000	restoring indexes for collection jac_db.users from metadata
+2026-08-21T18:56:17.477+0000	index: &idx.IndexDocument{Options:bson.M{"name":"user_id_1", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"user_id", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:56:17.477+0000	index: &idx.IndexDocument{Options:bson.M{"name":"identities.value_normalized_1", "sparse":true, "unique":true, "v":2}, Key:bson.D{bson.E{Key:"identities.value_normalized", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:56:17.477+0000	index: &idx.IndexDocument{Options:bson.M{"name":"status_1", "v":2}, Key:bson.D{bson.E{Key:"status", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:56:17.477+0000	restoring indexes for collection jac_db._anchors from metadata
+2026-08-21T18:56:17.477+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"arch_type_1_type_1", "v":2}, Key:bson.D{bson.E{Key:"arch_type", Value:1}, bson.E{Key:"type", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:56:17.477+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"updated_at_-1", "v":2}, Key:bson.D{bson.E{Key:"updated_at", Value:-1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T18:56:17.511+0000	15040 document(s) restored successfully. 0 document(s) failed to restore.
+OK
+    pooled split: seed=42 pool=10 trial_request=e5857af852074926a10542ebd9f2ce63 metadata=/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_metadata.json
+    train 1/10: request=e2b9a7a708ce46f69e14ca78416ddfba first_touch=345
+    train 2/10: request=f67dc5b98a8d4a7a9d88e0dc841558ba first_touch=345
+    train 3/10: request=ccaa34da47e944da920b44837cd9a62f first_touch=345
+    train 4/10: request=279406219c834204b98d31be52dffc2d first_touch=345
+    train 5/10: request=6a06c2d898934606bfce6757e7ffc516 first_touch=345
+    train 6/10: request=b517ae8ad8c54ff3ad8b6455408f043c first_touch=345
+    train 7/10: request=31086a92ee844b87ab768a1734f00062 first_touch=345
+    train 8/10: request=08a5a5cdbc264749a97031dd8d077b4b first_touch=345
+    train 9/10: request=b8d9f6a57c1e4ef38189b2971a67b022 first_touch=345
+    train 10/10: request=72d09315d4c349e8aea4b5eb241d3788 first_touch=345
+
+----------------------------------------
+Trial case: policy=markov1-pooled-N10 prefetch_limit=100
+----------------------------------------
+    pooled model: distinct=3432 plan=100 file=/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit100.json
+OK
+  Trial 1: request=e5857af852074926a10542ebd9f2ce63 limit=100 237.522ms coverage=0.9 accuracy=3.0 L1=1029 L3=345
+OK
+  Trial 2: request=e5857af852074926a10542ebd9f2ce63 limit=100 236.852ms coverage=0.9 accuracy=3.0 L1=1029 L3=345
+OK
+  Trial 3: request=e5857af852074926a10542ebd9f2ce63 limit=100 229.910ms coverage=0.9 accuracy=3.0 L1=1029 L3=345
+OK
+  Trial 4: request=e5857af852074926a10542ebd9f2ce63 limit=100 219.902ms coverage=0.9 accuracy=3.0 L1=1029 L3=345
+OK
+  Trial 5: request=e5857af852074926a10542ebd9f2ce63 limit=100 236.244ms coverage=0.9 accuracy=3.0 L1=1029 L3=345
+OK
+  Trial 6: request=e5857af852074926a10542ebd9f2ce63 limit=100 218.421ms coverage=0.9 accuracy=3.0 L1=1029 L3=345
+OK
+  Trial 7: request=e5857af852074926a10542ebd9f2ce63 limit=100 230.184ms coverage=0.9 accuracy=3.0 L1=1029 L3=345
+OK
+  Trial 8: request=e5857af852074926a10542ebd9f2ce63 limit=100 227.913ms coverage=0.9 accuracy=3.0 L1=1029 L3=345
+OK
+  Trial 9: request=e5857af852074926a10542ebd9f2ce63 limit=100 215.927ms coverage=0.9 accuracy=3.0 L1=1029 L3=345
+OK
+  Trial 10: request=e5857af852074926a10542ebd9f2ce63 limit=100 233.435ms coverage=0.9 accuracy=3.0 L1=1029 L3=345
+    coverage: mean=0.9 range=0.9..0.9
+    accuracy: mean=3.0 range=3.0..3.0
+
+----------------------------------------
+Trial case: policy=markov1-pooled-N10 prefetch_limit=250
+----------------------------------------
+    pooled model: distinct=3432 plan=250 file=/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit250.json
+OK
+  Trial 1: request=e5857af852074926a10542ebd9f2ce63 limit=250 229.259ms coverage=0.9 accuracy=1.2 L1=1029 L3=345
+OK
+  Trial 2: request=e5857af852074926a10542ebd9f2ce63 limit=250 222.314ms coverage=0.9 accuracy=1.2 L1=1029 L3=345
+OK
+  Trial 3: request=e5857af852074926a10542ebd9f2ce63 limit=250 231.545ms coverage=0.9 accuracy=1.2 L1=1029 L3=345
+OK
+  Trial 4: request=e5857af852074926a10542ebd9f2ce63 limit=250 228.010ms coverage=0.9 accuracy=1.2 L1=1029 L3=345
+OK
+  Trial 5: request=e5857af852074926a10542ebd9f2ce63 limit=250 241.489ms coverage=0.9 accuracy=1.2 L1=1029 L3=345
+OK
+  Trial 6: request=e5857af852074926a10542ebd9f2ce63 limit=250 249.827ms coverage=0.9 accuracy=1.2 L1=1029 L3=345
+OK
+  Trial 7: request=e5857af852074926a10542ebd9f2ce63 limit=250 232.413ms coverage=0.9 accuracy=1.2 L1=1029 L3=345
+OK
+  Trial 8: request=e5857af852074926a10542ebd9f2ce63 limit=250 220.691ms coverage=0.9 accuracy=1.2 L1=1029 L3=345
+OK
+  Trial 9: request=e5857af852074926a10542ebd9f2ce63 limit=250 222.425ms coverage=0.9 accuracy=1.2 L1=1029 L3=345
+OK
+  Trial 10: request=e5857af852074926a10542ebd9f2ce63 limit=250 224.713ms coverage=0.9 accuracy=1.2 L1=1029 L3=345
+    coverage: mean=0.9 range=0.9..0.9
+    accuracy: mean=1.2 range=1.2..1.2
+
+----------------------------------------
+Trial case: policy=markov1-pooled-N10 prefetch_limit=500
+----------------------------------------
+    pooled model: distinct=3432 plan=500 file=/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit500.json
+OK
+  Trial 1: request=e5857af852074926a10542ebd9f2ce63 limit=500 231.885ms coverage=0.9 accuracy=0.6 L1=1029 L3=345
+OK
+  Trial 2: request=e5857af852074926a10542ebd9f2ce63 limit=500 230.815ms coverage=0.9 accuracy=0.6 L1=1029 L3=345
+OK
+  Trial 3: request=e5857af852074926a10542ebd9f2ce63 limit=500 229.349ms coverage=0.9 accuracy=0.6 L1=1029 L3=345
+OK
+  Trial 4: request=e5857af852074926a10542ebd9f2ce63 limit=500 234.648ms coverage=0.9 accuracy=0.6 L1=1029 L3=345
+OK
+  Trial 5: request=e5857af852074926a10542ebd9f2ce63 limit=500 255.223ms coverage=0.9 accuracy=0.6 L1=1029 L3=345
+OK
+  Trial 6: request=e5857af852074926a10542ebd9f2ce63 limit=500 227.246ms coverage=0.9 accuracy=0.6 L1=1029 L3=345
+OK
+  Trial 7: request=e5857af852074926a10542ebd9f2ce63 limit=500 241.806ms coverage=0.9 accuracy=0.6 L1=1029 L3=345
+OK
+  Trial 8: request=e5857af852074926a10542ebd9f2ce63 limit=500 238.212ms coverage=0.9 accuracy=0.6 L1=1029 L3=345
+OK
+  Trial 9: request=e5857af852074926a10542ebd9f2ce63 limit=500 243.525ms coverage=0.9 accuracy=0.6 L1=1029 L3=345
+OK
+  Trial 10: request=e5857af852074926a10542ebd9f2ce63 limit=500 221.668ms coverage=0.9 accuracy=0.6 L1=1029 L3=345
+    coverage: mean=0.9 range=0.9..0.9
+    accuracy: mean=0.6 range=0.6..0.6
+
+----------------------------------------
+Trial case: policy=markov1-pooled-N10 prefetch_limit=750
+----------------------------------------
+    pooled model: distinct=3432 plan=750 file=/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit750.json
+OK
+  Trial 1: request=e5857af852074926a10542ebd9f2ce63 limit=750 219.002ms coverage=0.9 accuracy=0.4 L1=1029 L3=345
+OK
+  Trial 2: request=e5857af852074926a10542ebd9f2ce63 limit=750 234.075ms coverage=0.9 accuracy=0.4 L1=1029 L3=345
+OK
+  Trial 3: request=e5857af852074926a10542ebd9f2ce63 limit=750 229.659ms coverage=0.9 accuracy=0.4 L1=1029 L3=345
+OK
+  Trial 4: request=e5857af852074926a10542ebd9f2ce63 limit=750 237.449ms coverage=0.9 accuracy=0.4 L1=1029 L3=345
+OK
+  Trial 5: request=e5857af852074926a10542ebd9f2ce63 limit=750 243.003ms coverage=0.9 accuracy=0.4 L1=1029 L3=345
+OK
+  Trial 6: request=e5857af852074926a10542ebd9f2ce63 limit=750 246.710ms coverage=0.9 accuracy=0.4 L1=1029 L3=345
+OK
+  Trial 7: request=e5857af852074926a10542ebd9f2ce63 limit=750 231.959ms coverage=0.9 accuracy=0.4 L1=1029 L3=345
+OK
+  Trial 8: request=e5857af852074926a10542ebd9f2ce63 limit=750 227.050ms coverage=0.9 accuracy=0.4 L1=1029 L3=345
+OK
+  Trial 9: request=e5857af852074926a10542ebd9f2ce63 limit=750 253.029ms coverage=0.9 accuracy=0.4 L1=1029 L3=345
+OK
+  Trial 10: request=e5857af852074926a10542ebd9f2ce63 limit=750 239.273ms coverage=0.9 accuracy=0.4 L1=1029 L3=345
+    coverage: mean=0.9 range=0.9..0.9
+    accuracy: mean=0.4 range=0.4..0.4
+
+----------------------------------------
+Trial case: policy=markov1-pooled-N10 prefetch_limit=1000
+----------------------------------------
+    pooled model: distinct=3432 plan=1000 file=/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit1000.json
+OK
+  Trial 1: request=e5857af852074926a10542ebd9f2ce63 limit=1000 228.282ms coverage=0.9 accuracy=0.3 L1=1029 L3=345
+OK
+  Trial 2: request=e5857af852074926a10542ebd9f2ce63 limit=1000 243.079ms coverage=0.9 accuracy=0.3 L1=1029 L3=345
+OK
+  Trial 3: request=e5857af852074926a10542ebd9f2ce63 limit=1000 233.234ms coverage=0.9 accuracy=0.3 L1=1029 L3=345
+OK
+  Trial 4: request=e5857af852074926a10542ebd9f2ce63 limit=1000 229.543ms coverage=0.9 accuracy=0.3 L1=1029 L3=345
+OK
+  Trial 5: request=e5857af852074926a10542ebd9f2ce63 limit=1000 231.507ms coverage=0.9 accuracy=0.3 L1=1029 L3=345
+OK
+  Trial 6: request=e5857af852074926a10542ebd9f2ce63 limit=1000 222.426ms coverage=0.9 accuracy=0.3 L1=1029 L3=345
+OK
+  Trial 7: request=e5857af852074926a10542ebd9f2ce63 limit=1000 228.084ms coverage=0.9 accuracy=0.3 L1=1029 L3=345
+OK
+  Trial 8: request=e5857af852074926a10542ebd9f2ce63 limit=1000 231.557ms coverage=0.9 accuracy=0.3 L1=1029 L3=345
+OK
+  Trial 9: request=e5857af852074926a10542ebd9f2ce63 limit=1000 225.010ms coverage=0.9 accuracy=0.3 L1=1029 L3=345
+OK
+  Trial 10: request=e5857af852074926a10542ebd9f2ce63 limit=1000 230.705ms coverage=0.9 accuracy=0.3 L1=1029 L3=345
+    coverage: mean=0.9 range=0.9..0.9
+    accuracy: mean=0.3 range=0.3..0.3
+
+----------------------------------------
+Trial case: policy=markov1-pooled-N10 prefetch_limit=1500
+----------------------------------------
+    pooled model: distinct=3432 plan=1500 file=/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit1500.json
+OK
+  Trial 1: request=e5857af852074926a10542ebd9f2ce63 limit=1500 223.391ms coverage=0.9 accuracy=0.2 L1=1029 L3=345
+OK
+  Trial 2: request=e5857af852074926a10542ebd9f2ce63 limit=1500 229.241ms coverage=0.9 accuracy=0.2 L1=1029 L3=345
+OK
+  Trial 3: request=e5857af852074926a10542ebd9f2ce63 limit=1500 252.089ms coverage=0.9 accuracy=0.2 L1=1029 L3=345
+OK
+  Trial 4: request=e5857af852074926a10542ebd9f2ce63 limit=1500 238.644ms coverage=0.9 accuracy=0.2 L1=1029 L3=345
+OK
+  Trial 5: request=e5857af852074926a10542ebd9f2ce63 limit=1500 225.798ms coverage=0.9 accuracy=0.2 L1=1029 L3=345
+OK
+  Trial 6: request=e5857af852074926a10542ebd9f2ce63 limit=1500 226.083ms coverage=0.9 accuracy=0.2 L1=1029 L3=345
+OK
+  Trial 7: request=e5857af852074926a10542ebd9f2ce63 limit=1500 248.942ms coverage=0.9 accuracy=0.2 L1=1029 L3=345
+OK
+  Trial 8: request=e5857af852074926a10542ebd9f2ce63 limit=1500 249.332ms coverage=0.9 accuracy=0.2 L1=1029 L3=345
+OK
+  Trial 9: request=e5857af852074926a10542ebd9f2ce63 limit=1500 232.670ms coverage=0.9 accuracy=0.2 L1=1029 L3=345
+OK
+  Trial 10: request=e5857af852074926a10542ebd9f2ce63 limit=1500 231.662ms coverage=0.9 accuracy=0.2 L1=1029 L3=345
+    coverage: mean=0.9 range=0.9..0.9
+    accuracy: mean=0.2 range=0.2..0.2
+
+========================================
+Case: policy=coaccess-pooled-N10 pooled_train=10 trials=10
+========================================
+ Container jdrive-mongodb Stopping 
+ Container jdrive-redis Stopping 
+ Container jdrive-redis Stopped 
+ Container jdrive-redis Removing 
+ Container jdrive-redis Removed 
+ Container jdrive-mongodb Stopped 
+ Container jdrive-mongodb Removing 
+ Container jdrive-mongodb Removed 
+ Network jdrive_default Removing 
+ Network jdrive_default Removed 
+2026-08-21T19:05:21.303+0000	preparing collections to restore from
+2026-08-21T19:05:21.308+0000	reading metadata for jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T19:05:21.309+0000	reading metadata for jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T19:05:21.309+0000	reading metadata for jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T19:05:21.310+0000	dropping collection jac_db._migrations before restoring
+2026-08-21T19:05:21.315+0000	restoring jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T19:05:21.326+0000	finished restoring jac_db._migrations (1 document, 0 failures)
+2026-08-21T19:05:21.326+0000	dropping collection jac_db.users before restoring
+2026-08-21T19:05:21.330+0000	restoring jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T19:05:21.344+0000	finished restoring jac_db.users (4 documents, 0 failures)
+2026-08-21T19:05:21.344+0000	dropping collection jac_db._anchors before restoring
+2026-08-21T19:05:21.349+0000	restoring jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T19:05:21.518+0000	finished restoring jac_db._anchors (15035 documents, 0 failures)
+2026-08-21T19:05:21.518+0000	restoring indexes for collection jac_db._anchors from metadata
+2026-08-21T19:05:21.519+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"arch_type_1_type_1", "v":2}, Key:bson.D{bson.E{Key:"arch_type", Value:1}, bson.E{Key:"type", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T19:05:21.519+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"updated_at_-1", "v":2}, Key:bson.D{bson.E{Key:"updated_at", Value:-1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T19:05:21.519+0000	restoring indexes for collection jac_db.users from metadata
+2026-08-21T19:05:21.519+0000	index: &idx.IndexDocument{Options:bson.M{"name":"user_id_1", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"user_id", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T19:05:21.519+0000	index: &idx.IndexDocument{Options:bson.M{"name":"identities.value_normalized_1", "sparse":true, "unique":true, "v":2}, Key:bson.D{bson.E{Key:"identities.value_normalized", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T19:05:21.519+0000	index: &idx.IndexDocument{Options:bson.M{"name":"status_1", "v":2}, Key:bson.D{bson.E{Key:"status", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T19:05:21.519+0000	no indexes to restore for collection jac_db._migrations
+2026-08-21T19:05:21.562+0000	15040 document(s) restored successfully. 0 document(s) failed to restore.
+OK
+    pooled split: seed=42 pool=10 trial_request=e5857af852074926a10542ebd9f2ce63 metadata=/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_metadata.json
+    train 1/10: request=e2b9a7a708ce46f69e14ca78416ddfba first_touch=345
+    train 2/10: request=f67dc5b98a8d4a7a9d88e0dc841558ba first_touch=345
+    train 3/10: request=ccaa34da47e944da920b44837cd9a62f first_touch=345
+    train 4/10: request=279406219c834204b98d31be52dffc2d first_touch=345
+    train 5/10: request=6a06c2d898934606bfce6757e7ffc516 first_touch=345
+    train 6/10: request=b517ae8ad8c54ff3ad8b6455408f043c first_touch=345
+    train 7/10: request=31086a92ee844b87ab768a1734f00062 first_touch=345
+    train 8/10: request=08a5a5cdbc264749a97031dd8d077b4b first_touch=345
+    train 9/10: request=b8d9f6a57c1e4ef38189b2971a67b022 first_touch=345
+    train 10/10: request=72d09315d4c349e8aea4b5eb241d3788 first_touch=345
+
+----------------------------------------
+Trial case: policy=coaccess-pooled-N10 prefetch_limit=100
+----------------------------------------
+    pooled model: clusters=10 distinct=3432 plan=100 file=/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit100.json
+OK
+  Trial 1: request=e5857af852074926a10542ebd9f2ce63 limit=100 224.739ms coverage=0.9 accuracy=3.0 L1=1029 L3=345
+OK
+  Trial 2: request=e5857af852074926a10542ebd9f2ce63 limit=100 225.796ms coverage=0.9 accuracy=3.0 L1=1029 L3=345
+OK
+  Trial 3: request=e5857af852074926a10542ebd9f2ce63 limit=100 217.964ms coverage=0.9 accuracy=3.0 L1=1029 L3=345
+OK
+  Trial 4: request=e5857af852074926a10542ebd9f2ce63 limit=100 218.340ms coverage=0.9 accuracy=3.0 L1=1029 L3=345
+OK
+  Trial 5: request=e5857af852074926a10542ebd9f2ce63 limit=100 237.405ms coverage=0.9 accuracy=3.0 L1=1029 L3=345
+OK
+  Trial 6: request=e5857af852074926a10542ebd9f2ce63 limit=100 225.362ms coverage=0.9 accuracy=3.0 L1=1029 L3=345
+OK
+  Trial 7: request=e5857af852074926a10542ebd9f2ce63 limit=100 219.750ms coverage=0.9 accuracy=3.0 L1=1029 L3=345
+OK
+  Trial 8: request=e5857af852074926a10542ebd9f2ce63 limit=100 225.119ms coverage=0.9 accuracy=3.0 L1=1029 L3=345
+OK
+  Trial 9: request=e5857af852074926a10542ebd9f2ce63 limit=100 223.178ms coverage=0.9 accuracy=3.0 L1=1029 L3=345
+OK
+  Trial 10: request=e5857af852074926a10542ebd9f2ce63 limit=100 225.885ms coverage=0.9 accuracy=3.0 L1=1029 L3=345
+    coverage: mean=0.9 range=0.9..0.9
+    accuracy: mean=3.0 range=3.0..3.0
+
+----------------------------------------
+Trial case: policy=coaccess-pooled-N10 prefetch_limit=250
+----------------------------------------
+    pooled model: clusters=10 distinct=3432 plan=250 file=/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit250.json
+OK
+  Trial 1: request=e5857af852074926a10542ebd9f2ce63 limit=250 216.866ms coverage=0.9 accuracy=1.2 L1=1029 L3=345
+OK
+  Trial 2: request=e5857af852074926a10542ebd9f2ce63 limit=250 221.278ms coverage=0.9 accuracy=1.2 L1=1029 L3=345
+OK
+  Trial 3: request=e5857af852074926a10542ebd9f2ce63 limit=250 227.602ms coverage=0.9 accuracy=1.2 L1=1029 L3=345
+OK
+  Trial 4: request=e5857af852074926a10542ebd9f2ce63 limit=250 215.595ms coverage=0.9 accuracy=1.2 L1=1029 L3=345
+OK
+  Trial 5: request=e5857af852074926a10542ebd9f2ce63 limit=250 232.245ms coverage=0.9 accuracy=1.2 L1=1029 L3=345
+OK
+  Trial 6: request=e5857af852074926a10542ebd9f2ce63 limit=250 216.119ms coverage=0.9 accuracy=1.2 L1=1029 L3=345
+OK
+  Trial 7: request=e5857af852074926a10542ebd9f2ce63 limit=250 217.917ms coverage=0.9 accuracy=1.2 L1=1029 L3=345
+OK
+  Trial 8: request=e5857af852074926a10542ebd9f2ce63 limit=250 221.889ms coverage=0.9 accuracy=1.2 L1=1029 L3=345
+OK
+  Trial 9: request=e5857af852074926a10542ebd9f2ce63 limit=250 218.908ms coverage=0.9 accuracy=1.2 L1=1029 L3=345
+OK
+  Trial 10: request=e5857af852074926a10542ebd9f2ce63 limit=250 224.777ms coverage=0.9 accuracy=1.2 L1=1029 L3=345
+    coverage: mean=0.9 range=0.9..0.9
+    accuracy: mean=1.2 range=1.2..1.2
+
+----------------------------------------
+Trial case: policy=coaccess-pooled-N10 prefetch_limit=500
+----------------------------------------
+    pooled model: clusters=10 distinct=3432 plan=500 file=/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit500.json
+OK
+  Trial 1: request=e5857af852074926a10542ebd9f2ce63 limit=500 224.938ms coverage=0.9 accuracy=0.6 L1=1029 L3=345
+OK
+  Trial 2: request=e5857af852074926a10542ebd9f2ce63 limit=500 224.697ms coverage=0.9 accuracy=0.6 L1=1029 L3=345
+OK
+  Trial 3: request=e5857af852074926a10542ebd9f2ce63 limit=500 222.697ms coverage=0.9 accuracy=0.6 L1=1029 L3=345
+OK
+  Trial 4: request=e5857af852074926a10542ebd9f2ce63 limit=500 236.763ms coverage=0.9 accuracy=0.6 L1=1029 L3=345
+OK
+  Trial 5: request=e5857af852074926a10542ebd9f2ce63 limit=500 379.405ms coverage=0.9 accuracy=0.6 L1=1029 L3=345
+OK
+  Trial 6: request=e5857af852074926a10542ebd9f2ce63 limit=500 220.386ms coverage=0.9 accuracy=0.6 L1=1029 L3=345
+OK
+  Trial 7: request=e5857af852074926a10542ebd9f2ce63 limit=500 238.372ms coverage=0.9 accuracy=0.6 L1=1029 L3=345
+OK
+  Trial 8: request=e5857af852074926a10542ebd9f2ce63 limit=500 217.697ms coverage=0.9 accuracy=0.6 L1=1029 L3=345
+OK
+  Trial 9: request=e5857af852074926a10542ebd9f2ce63 limit=500 216.341ms coverage=0.9 accuracy=0.6 L1=1029 L3=345
+OK
+  Trial 10: request=e5857af852074926a10542ebd9f2ce63 limit=500 231.295ms coverage=0.9 accuracy=0.6 L1=1029 L3=345
+    coverage: mean=0.9 range=0.9..0.9
+    accuracy: mean=0.6 range=0.6..0.6
+
+----------------------------------------
+Trial case: policy=coaccess-pooled-N10 prefetch_limit=750
+----------------------------------------
+    pooled model: clusters=10 distinct=3432 plan=750 file=/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit750.json
+OK
+  Trial 1: request=e5857af852074926a10542ebd9f2ce63 limit=750 272.175ms coverage=0.9 accuracy=0.4 L1=1029 L3=345
+OK
+  Trial 2: request=e5857af852074926a10542ebd9f2ce63 limit=750 234.174ms coverage=0.9 accuracy=0.4 L1=1029 L3=345
+OK
+  Trial 3: request=e5857af852074926a10542ebd9f2ce63 limit=750 231.228ms coverage=0.9 accuracy=0.4 L1=1029 L3=345
+OK
+  Trial 4: request=e5857af852074926a10542ebd9f2ce63 limit=750 223.337ms coverage=0.9 accuracy=0.4 L1=1029 L3=345
+OK
+  Trial 5: request=e5857af852074926a10542ebd9f2ce63 limit=750 220.459ms coverage=0.9 accuracy=0.4 L1=1029 L3=345
+OK
+  Trial 6: request=e5857af852074926a10542ebd9f2ce63 limit=750 226.488ms coverage=0.9 accuracy=0.4 L1=1029 L3=345
+OK
+  Trial 7: request=e5857af852074926a10542ebd9f2ce63 limit=750 217.798ms coverage=0.9 accuracy=0.4 L1=1029 L3=345
+OK
+  Trial 8: request=e5857af852074926a10542ebd9f2ce63 limit=750 254.756ms coverage=0.9 accuracy=0.4 L1=1029 L3=345
+OK
+  Trial 9: request=e5857af852074926a10542ebd9f2ce63 limit=750 234.228ms coverage=0.9 accuracy=0.4 L1=1029 L3=345
+OK
+  Trial 10: request=e5857af852074926a10542ebd9f2ce63 limit=750 221.828ms coverage=0.9 accuracy=0.4 L1=1029 L3=345
+    coverage: mean=0.9 range=0.9..0.9
+    accuracy: mean=0.4 range=0.4..0.4
+
+----------------------------------------
+Trial case: policy=coaccess-pooled-N10 prefetch_limit=1000
+----------------------------------------
+    pooled model: clusters=10 distinct=3432 plan=1000 file=/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit1000.json
+OK
+  Trial 1: request=e5857af852074926a10542ebd9f2ce63 limit=1000 229.175ms coverage=0.9 accuracy=0.3 L1=1029 L3=345
+OK
+  Trial 2: request=e5857af852074926a10542ebd9f2ce63 limit=1000 230.972ms coverage=0.9 accuracy=0.3 L1=1029 L3=345
+OK
+  Trial 3: request=e5857af852074926a10542ebd9f2ce63 limit=1000 227.982ms coverage=0.9 accuracy=0.3 L1=1029 L3=345
+OK
+  Trial 4: request=e5857af852074926a10542ebd9f2ce63 limit=1000 242.377ms coverage=0.9 accuracy=0.3 L1=1029 L3=345
+OK
+  Trial 5: request=e5857af852074926a10542ebd9f2ce63 limit=1000 224.773ms coverage=0.9 accuracy=0.3 L1=1029 L3=345
+OK
+  Trial 6: request=e5857af852074926a10542ebd9f2ce63 limit=1000 230.301ms coverage=0.9 accuracy=0.3 L1=1029 L3=345
+OK
+  Trial 7: request=e5857af852074926a10542ebd9f2ce63 limit=1000 222.000ms coverage=0.9 accuracy=0.3 L1=1029 L3=345
+OK
+  Trial 8: request=e5857af852074926a10542ebd9f2ce63 limit=1000 232.491ms coverage=0.9 accuracy=0.3 L1=1029 L3=345
+OK
+  Trial 9: request=e5857af852074926a10542ebd9f2ce63 limit=1000 220.354ms coverage=0.9 accuracy=0.3 L1=1029 L3=345
+OK
+  Trial 10: request=e5857af852074926a10542ebd9f2ce63 limit=1000 256.229ms coverage=0.9 accuracy=0.3 L1=1029 L3=345
+    coverage: mean=0.9 range=0.9..0.9
+    accuracy: mean=0.3 range=0.3..0.3
+
+----------------------------------------
+Trial case: policy=coaccess-pooled-N10 prefetch_limit=1500
+----------------------------------------
+    pooled model: clusters=10 distinct=3432 plan=1500 file=/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit1500.json
+OK
+  Trial 1: request=e5857af852074926a10542ebd9f2ce63 limit=1500 237.435ms coverage=0.9 accuracy=0.2 L1=1029 L3=345
+OK
+  Trial 2: request=e5857af852074926a10542ebd9f2ce63 limit=1500 239.102ms coverage=0.9 accuracy=0.2 L1=1029 L3=345
+OK
+  Trial 3: request=e5857af852074926a10542ebd9f2ce63 limit=1500 234.045ms coverage=0.9 accuracy=0.2 L1=1029 L3=345
+OK
+  Trial 4: request=e5857af852074926a10542ebd9f2ce63 limit=1500 222.915ms coverage=0.9 accuracy=0.2 L1=1029 L3=345
+OK
+  Trial 5: request=e5857af852074926a10542ebd9f2ce63 limit=1500 229.844ms coverage=0.9 accuracy=0.2 L1=1029 L3=345
+OK
+  Trial 6: request=e5857af852074926a10542ebd9f2ce63 limit=1500 234.248ms coverage=0.9 accuracy=0.2 L1=1029 L3=345
+OK
+  Trial 7: request=e5857af852074926a10542ebd9f2ce63 limit=1500 229.178ms coverage=0.9 accuracy=0.2 L1=1029 L3=345
+OK
+  Trial 8: request=e5857af852074926a10542ebd9f2ce63 limit=1500 234.781ms coverage=0.9 accuracy=0.2 L1=1029 L3=345
+OK
+  Trial 9: request=e5857af852074926a10542ebd9f2ce63 limit=1500 230.518ms coverage=0.9 accuracy=0.2 L1=1029 L3=345
+OK
+  Trial 10: request=e5857af852074926a10542ebd9f2ce63 limit=1500 226.116ms coverage=0.9 accuracy=0.2 L1=1029 L3=345
+    coverage: mean=0.9 range=0.9..0.9
+    accuracy: mean=0.2 range=0.2..0.2
+
+========================================
+Case: policy=none prefetch_limit=0
+========================================
+ Container jdrive-redis Stopping 
+ Container jdrive-mongodb Stopping 
+ Container jdrive-mongodb Stopped 
+ Container jdrive-mongodb Removing 
+ Container jdrive-mongodb Removed 
+ Container jdrive-redis Stopped 
+ Container jdrive-redis Removing 
+ Container jdrive-redis Removed 
+ Network jdrive_default Removing 
+ Network jdrive_default Removed 
+2026-08-21T19:14:25.589+0000	preparing collections to restore from
+2026-08-21T19:14:25.593+0000	reading metadata for jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T19:14:25.593+0000	reading metadata for jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T19:14:25.593+0000	reading metadata for jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T19:14:25.595+0000	dropping collection jac_db._migrations before restoring
+2026-08-21T19:14:25.600+0000	restoring jac_db._migrations from archive '/tmp/jac_db.dump'
+2026-08-21T19:14:25.611+0000	finished restoring jac_db._migrations (1 document, 0 failures)
+2026-08-21T19:14:25.611+0000	dropping collection jac_db.users before restoring
+2026-08-21T19:14:25.615+0000	restoring jac_db.users from archive '/tmp/jac_db.dump'
+2026-08-21T19:14:25.632+0000	finished restoring jac_db.users (4 documents, 0 failures)
+2026-08-21T19:14:25.632+0000	dropping collection jac_db._anchors before restoring
+2026-08-21T19:14:25.637+0000	restoring jac_db._anchors from archive '/tmp/jac_db.dump'
+2026-08-21T19:14:25.808+0000	finished restoring jac_db._anchors (15035 documents, 0 failures)
+2026-08-21T19:14:25.808+0000	no indexes to restore for collection jac_db._migrations
+2026-08-21T19:14:25.808+0000	restoring indexes for collection jac_db._anchors from metadata
+2026-08-21T19:14:25.808+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"updated_at_-1", "v":2}, Key:bson.D{bson.E{Key:"updated_at", Value:-1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T19:14:25.808+0000	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"arch_type_1_type_1", "v":2}, Key:bson.D{bson.E{Key:"arch_type", Value:1}, bson.E{Key:"type", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T19:14:25.808+0000	restoring indexes for collection jac_db.users from metadata
+2026-08-21T19:14:25.808+0000	index: &idx.IndexDocument{Options:bson.M{"name":"user_id_1", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"user_id", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T19:14:25.808+0000	index: &idx.IndexDocument{Options:bson.M{"name":"identities.value_normalized_1", "sparse":true, "unique":true, "v":2}, Key:bson.D{bson.E{Key:"identities.value_normalized", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T19:14:25.808+0000	index: &idx.IndexDocument{Options:bson.M{"name":"status_1", "v":2}, Key:bson.D{bson.E{Key:"status", Value:1}}, PartialFilterExpression:bson.D(nil)}
+2026-08-21T19:14:25.850+0000	15040 document(s) restored successfully. 0 document(s) failed to restore.
+OK
+OK
+  Trial 1: policy=none limit=0 220.624ms L1=1029 L2=0 L3=345
+OK
+  Trial 2: policy=none limit=0 212.360ms L1=1029 L2=0 L3=345
+OK
+  Trial 3: policy=none limit=0 237.004ms L1=1029 L2=0 L3=345
+OK
+  Trial 4: policy=none limit=0 217.370ms L1=1029 L2=0 L3=345
+OK
+  Trial 5: policy=none limit=0 220.914ms L1=1029 L2=0 L3=345
+OK
+  Trial 6: policy=none limit=0 225.019ms L1=1029 L2=0 L3=345
+OK
+  Trial 7: policy=none limit=0 213.573ms L1=1029 L2=0 L3=345
+OK
+  Trial 8: policy=none limit=0 220.620ms L1=1029 L2=0 L3=345
+OK
+  Trial 9: policy=none limit=0 217.898ms L1=1029 L2=0 L3=345
+OK
+  Trial 10: policy=none limit=0 224.177ms L1=1029 L2=0 L3=345
+
+========================================
+Sweep complete
+Results saved to: /home/patrickli/Space/jaseci_env/jdrive/sweep_prefetch_limit.csv
+========================================
+policy,walker,prefetch_limit,trial,e2e_ms,request_id,train_n,trial_count,pool_seed,coverage,accuracy,actual_ids,plan_ids,covered_ids,overfetch_ids,undercoverage_ids,topo_idx_ms,ttg_ms,prefetch_ms,walker_ms,l1_hit_rate,l1,l2,l3,miss,mongo_q,oracle_file,model_file
+oracle,VisibleFolderTree,100,1,222.15075499843806,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.470,3.133,155.389,82.0,1126,0,248,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit100_trial1.uuids,
+oracle,VisibleFolderTree,100,2,221.66388400364667,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.486,3.333,147.554,82.0,1126,0,248,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit100_trial2.uuids,
+oracle,VisibleFolderTree,100,3,209.50119200279005,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.466,4.853,140.895,82.0,1126,0,248,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit100_trial3.uuids,
+oracle,VisibleFolderTree,100,4,215.72522399947047,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.478,3.077,144.942,82.0,1126,0,248,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit100_trial4.uuids,
+oracle,VisibleFolderTree,100,5,206.97349800320808,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.454,3.059,142.586,82.0,1126,0,248,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit100_trial5.uuids,
+oracle,VisibleFolderTree,100,6,207.22388099238742,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.457,3.767,140.444,82.0,1126,0,248,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit100_trial6.uuids,
+oracle,VisibleFolderTree,100,7,204.00450499437284,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.458,3.361,138.855,82.0,1126,0,248,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit100_trial7.uuids,
+oracle,VisibleFolderTree,100,8,214.06265899713617,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.873,3.664,139.651,82.0,1126,0,248,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit100_trial8.uuids,
+oracle,VisibleFolderTree,100,9,231.84484499506652,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.886,4.245,161.750,82.0,1126,0,248,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit100_trial9.uuids,
+oracle,VisibleFolderTree,100,10,232.09520199452527,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.459,3.373,150.838,82.0,1126,0,248,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit100_trial10.uuids,
+oracle,VisibleFolderTree,250,1,190.35093700222205,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.503,4.644,125.041,92.9,1276,0,98,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit250_trial1.uuids,
+oracle,VisibleFolderTree,250,2,181.13872299727518,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.490,4.085,117.455,92.9,1276,0,98,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit250_trial2.uuids,
+oracle,VisibleFolderTree,250,3,199.21966698893812,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.495,4.407,124.590,92.9,1276,0,98,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit250_trial3.uuids,
+oracle,VisibleFolderTree,250,4,182.7347060025204,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.507,3.547,112.435,92.9,1276,0,98,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit250_trial4.uuids,
+oracle,VisibleFolderTree,250,5,182.84048700297717,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.509,4.039,115.845,92.9,1276,0,98,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit250_trial5.uuids,
+oracle,VisibleFolderTree,250,6,185.13838399667293,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.580,3.729,113.936,92.9,1276,0,98,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit250_trial6.uuids,
+oracle,VisibleFolderTree,250,7,185.22225400374737,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.505,4.657,120.739,92.9,1276,0,98,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit250_trial7.uuids,
+oracle,VisibleFolderTree,250,8,184.15246599761304,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.504,4.393,113.143,92.9,1276,0,98,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit250_trial8.uuids,
+oracle,VisibleFolderTree,250,9,195.91132400091738,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.498,4.987,116.612,92.9,1276,0,98,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit250_trial9.uuids,
+oracle,VisibleFolderTree,250,10,185.05926099896897,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.505,4.791,119.710,92.9,1276,0,98,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit250_trial10.uuids,
+oracle,VisibleFolderTree,500,1,164.7632039966993,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.526,4.449,93.845,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit500_trial1.uuids,
+oracle,VisibleFolderTree,500,2,160.1385950052645,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.523,4.001,93.767,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit500_trial2.uuids,
+oracle,VisibleFolderTree,500,3,163.64292700018268,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.519,7.040,97.987,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit500_trial3.uuids,
+oracle,VisibleFolderTree,500,4,158.10734700062312,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.532,4.468,94.516,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit500_trial4.uuids,
+oracle,VisibleFolderTree,500,5,160.6910179980332,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.735,5.776,97.519,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit500_trial5.uuids,
+oracle,VisibleFolderTree,500,6,164.34832800587174,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.517,4.614,97.385,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit500_trial6.uuids,
+oracle,VisibleFolderTree,500,7,165.34722001233604,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.543,5.106,97.058,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit500_trial7.uuids,
+oracle,VisibleFolderTree,500,8,161.17460699751973,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.527,4.409,96.734,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit500_trial8.uuids,
+oracle,VisibleFolderTree,500,9,158.87342499627266,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.539,4.847,92.803,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit500_trial9.uuids,
+oracle,VisibleFolderTree,500,10,165.06752400891855,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.524,7.533,99.250,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit500_trial10.uuids,
+oracle,VisibleFolderTree,750,1,159.93265899305698,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.530,4.150,94.541,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit750_trial1.uuids,
+oracle,VisibleFolderTree,750,2,165.55358198820613,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.536,5.466,94.235,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit750_trial2.uuids,
+oracle,VisibleFolderTree,750,3,174.39442599425092,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.546,4.846,95.065,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit750_trial3.uuids,
+oracle,VisibleFolderTree,750,4,171.21193000639323,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.567,6.088,98.683,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit750_trial4.uuids,
+oracle,VisibleFolderTree,750,5,161.82072399533354,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.514,4.315,94.224,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit750_trial5.uuids,
+oracle,VisibleFolderTree,750,6,165.14770399953704,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.597,5.467,96.924,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit750_trial6.uuids,
+oracle,VisibleFolderTree,750,7,162.519172008615,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.543,4.923,98.340,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit750_trial7.uuids,
+oracle,VisibleFolderTree,750,8,169.43726099270862,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.571,4.357,101.421,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit750_trial8.uuids,
+oracle,VisibleFolderTree,750,9,172.07784100901335,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.523,6.204,101.238,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit750_trial9.uuids,
+oracle,VisibleFolderTree,750,10,168.20959000324365,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.982,5.600,97.158,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit750_trial10.uuids,
+oracle,VisibleFolderTree,1000,1,180.27476799034048,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.514,4.254,104.017,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1000_trial1.uuids,
+oracle,VisibleFolderTree,1000,2,164.28129500127397,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.522,7.613,95.049,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1000_trial2.uuids,
+oracle,VisibleFolderTree,1000,3,175.81502499524504,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.527,4.225,106.210,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1000_trial3.uuids,
+oracle,VisibleFolderTree,1000,4,158.9268340030685,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.531,4.824,95.770,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1000_trial4.uuids,
+oracle,VisibleFolderTree,1000,5,161.96618499816395,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.514,4.605,94.637,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1000_trial5.uuids,
+oracle,VisibleFolderTree,1000,6,162.66954800812528,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.523,4.648,94.930,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1000_trial6.uuids,
+oracle,VisibleFolderTree,1000,7,166.80535800696816,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.519,6.190,99.175,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1000_trial7.uuids,
+oracle,VisibleFolderTree,1000,8,169.35674200067297,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.524,4.955,99.194,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1000_trial8.uuids,
+oracle,VisibleFolderTree,1000,9,170.5823060037801,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.524,6.043,102.824,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1000_trial9.uuids,
+oracle,VisibleFolderTree,1000,10,163.85766500025056,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.647,4.845,98.906,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1000_trial10.uuids,
+oracle,VisibleFolderTree,1500,1,159.01539201149717,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.526,5.593,94.697,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1500_trial1.uuids,
+oracle,VisibleFolderTree,1500,2,204.70309499069117,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.547,6.837,101.674,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1500_trial2.uuids,
+oracle,VisibleFolderTree,1500,3,168.9804460038431,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.538,4.621,103.201,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1500_trial3.uuids,
+oracle,VisibleFolderTree,1500,4,159.2146360053448,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.537,4.533,95.274,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1500_trial4.uuids,
+oracle,VisibleFolderTree,1500,5,169.03111699502915,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.520,5.023,100.678,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1500_trial5.uuids,
+oracle,VisibleFolderTree,1500,6,169.55020499881357,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.522,3.252,101.066,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1500_trial6.uuids,
+oracle,VisibleFolderTree,1500,7,166.6877909883624,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.512,6.065,95.462,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1500_trial7.uuids,
+oracle,VisibleFolderTree,1500,8,159.32259199325927,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.520,5.079,96.847,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1500_trial8.uuids,
+oracle,VisibleFolderTree,1500,9,167.74434299441054,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.524,5.493,97.525,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1500_trial9.uuids,
+oracle,VisibleFolderTree,1500,10,165.7808199961437,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.515,5.012,97.503,99.8,1371,0,3,0,,/home/patrickli/Space/jaseci_env/jdrive/oracle_plans/jdrive/VisibleFolderTree/e5857af852074926a10542ebd9f2ce63_limit1500_trial10.uuids,
+ttg,VisibleFolderTree,100,1,227.67106200626586,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.342,5.160,3.026,124.948,76.5,1052,0,323,0,,,
+ttg,VisibleFolderTree,100,2,230.0261420023162,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.880,5.155,3.447,122.939,76.5,1052,0,323,0,,,
+ttg,VisibleFolderTree,100,3,223.2380990026286,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.448,4.779,3.919,118.340,76.5,1052,0,323,0,,,
+ttg,VisibleFolderTree,100,4,223.80171398981474,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.493,5.346,5.246,116.558,76.5,1052,0,323,0,,,
+ttg,VisibleFolderTree,100,5,246.51915099821053,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,37.609,4.741,3.638,128.139,76.4,1051,0,324,0,,,
+ttg,VisibleFolderTree,100,6,242.82092100474983,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,33.527,5.266,2.795,120.734,76.5,1052,0,323,0,,,
+ttg,VisibleFolderTree,100,7,244.49050400289707,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,31.349,5.734,7.793,132.906,76.4,1050,0,325,0,,,
+ttg,VisibleFolderTree,100,8,1170.9778490039753,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,41.060,7.146,60.085,655.359,76.4,1050,0,325,0,,,
+ttg,VisibleFolderTree,100,9,220.044126996072,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,31.626,5.453,3.376,115.793,76.5,1052,0,323,0,,,
+ttg,VisibleFolderTree,100,10,247.48984299367294,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.738,5.306,3.114,136.823,76.5,1052,0,323,0,,,
+ttg,VisibleFolderTree,250,1,218.55210099602118,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.524,6.668,4.594,109.230,81.2,1116,0,259,0,,,
+ttg,VisibleFolderTree,250,2,223.15814599278383,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.909,7.404,3.476,114.050,81.2,1116,0,259,0,,,
+ttg,VisibleFolderTree,250,3,238.66910999640822,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.403,6.769,4.268,126.674,81.2,1116,0,259,0,,,
+ttg,VisibleFolderTree,250,4,240.24759099120274,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,31.636,6.269,3.791,133.780,81.2,1116,0,259,0,,,
+ttg,VisibleFolderTree,250,5,277.53301899065264,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,34.462,12.439,3.397,154.879,81.2,1116,0,259,0,,,
+ttg,VisibleFolderTree,250,6,212.34135299164336,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.454,6.227,4.113,105.705,81.2,1116,0,259,0,,,
+ttg,VisibleFolderTree,250,7,225.46546399826184,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.492,5.867,3.939,115.190,81.1,1115,0,260,0,,,
+ttg,VisibleFolderTree,250,8,215.13872999639716,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.511,5.901,3.861,109.680,81.2,1116,0,259,0,,,
+ttg,VisibleFolderTree,250,9,215.7893889961997,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.500,5.867,4.071,107.081,81.1,1115,0,260,0,,,
+ttg,VisibleFolderTree,250,10,216.65348899841774,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,29.981,5.901,4.153,111.305,81.2,1116,0,259,0,,,
+ttg,VisibleFolderTree,500,1,203.52371799526736,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.226,7.847,6.683,95.220,86.3,1187,0,188,0,,,
+ttg,VisibleFolderTree,500,2,208.531337993918,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.530,7.780,5.584,104.043,86.4,1188,0,187,0,,,
+ttg,VisibleFolderTree,500,3,211.11092901264783,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.266,8.147,5.750,102.808,86.4,1188,0,187,0,,,
+ttg,VisibleFolderTree,500,4,202.4762650107732,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.227,7.864,4.555,98.266,86.5,1189,0,186,0,,,
+ttg,VisibleFolderTree,500,5,212.2074729995802,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.581,7.791,6.045,101.985,86.3,1186,0,189,0,,,
+ttg,VisibleFolderTree,500,6,248.0084609996993,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.979,8.956,7.375,118.934,86.4,1188,0,187,0,,,
+ttg,VisibleFolderTree,500,7,220.2537859993754,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,33.302,9.219,5.399,101.531,86.5,1189,0,186,0,,,
+ttg,VisibleFolderTree,500,8,203.745478997007,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.506,8.165,5.292,96.480,86.3,1187,0,188,0,,,
+ttg,VisibleFolderTree,500,9,201.83263400394935,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.522,8.047,6.025,96.955,86.5,1189,0,186,0,,,
+ttg,VisibleFolderTree,500,10,208.6472069931915,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,29.725,7.772,5.499,92.776,86.5,1189,0,186,0,,,
+ttg,VisibleFolderTree,750,1,179.06577099347487,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,29.824,12.138,6.538,66.414,99.6,1370,0,5,0,,,
+ttg,VisibleFolderTree,750,2,184.32515299355146,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.390,13.822,7.421,68.210,99.6,1369,0,6,0,,,
+ttg,VisibleFolderTree,750,3,177.9348639975069,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.111,14.055,6.386,63.456,99.6,1370,0,5,0,,,
+ttg,VisibleFolderTree,750,4,184.57669200142846,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.543,12.351,7.807,62.067,99.7,1371,0,4,0,,,
+ttg,VisibleFolderTree,750,5,185.34129600448068,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,37.025,12.388,5.576,66.997,99.8,1372,0,3,0,,,
+ttg,VisibleFolderTree,750,6,170.36633899260778,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.397,12.499,6.405,62.190,99.6,1370,0,5,0,,,
+ttg,VisibleFolderTree,750,7,174.94035500567406,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.669,12.195,6.726,64.423,99.6,1370,0,5,0,,,
+ttg,VisibleFolderTree,750,8,186.7199789994629,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,29.717,12.128,6.222,68.361,99.7,1371,0,4,0,,,
+ttg,VisibleFolderTree,750,9,178.20681500597857,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.045,12.200,5.441,62.554,99.6,1370,0,5,0,,,
+ttg,VisibleFolderTree,750,10,183.02586099889595,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.461,12.165,7.283,63.578,99.6,1370,0,5,0,,,
+ttg,VisibleFolderTree,1000,1,176.71169100503903,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.465,12.418,7.336,63.865,99.6,1370,0,5,0,,,
+ttg,VisibleFolderTree,1000,2,179.98532600176986,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,29.885,13.340,6.523,68.320,99.6,1369,0,6,0,,,
+ttg,VisibleFolderTree,1000,3,174.7723180014873,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.859,12.507,5.937,63.241,99.6,1370,0,5,0,,,
+ttg,VisibleFolderTree,1000,4,191.73237799259368,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,32.496,13.194,6.944,68.809,99.6,1370,0,5,0,,,
+ttg,VisibleFolderTree,1000,5,182.22310300916433,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,29.905,13.572,7.350,68.847,99.6,1370,0,5,0,,,
+ttg,VisibleFolderTree,1000,6,177.30906599899754,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.069,12.277,4.941,67.268,99.8,1372,0,3,0,,,
+ttg,VisibleFolderTree,1000,7,179.68096800905187,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,31.661,13.167,6.482,63.776,99.6,1370,0,5,0,,,
+ttg,VisibleFolderTree,1000,8,178.6321879917523,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.203,13.156,7.130,67.760,99.8,1372,0,3,0,,,
+ttg,VisibleFolderTree,1000,9,182.43954399076756,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,29.797,12.598,7.351,64.556,99.6,1370,0,5,0,,,
+ttg,VisibleFolderTree,1000,10,178.04747699119616,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.298,12.115,6.280,62.448,99.6,1370,0,5,0,,,
+ttg,VisibleFolderTree,1500,1,184.94407000252977,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.451,12.347,7.185,65.015,99.6,1370,0,5,0,,,
+ttg,VisibleFolderTree,1500,2,189.90423101058695,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,31.152,13.484,5.920,69.353,99.8,1372,0,3,0,,,
+ttg,VisibleFolderTree,1500,3,190.85512499441393,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.491,12.767,7.108,72.040,99.6,1370,0,5,0,,,
+ttg,VisibleFolderTree,1500,4,174.56507199676707,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.654,12.523,6.428,64.195,99.6,1370,0,5,0,,,
+ttg,VisibleFolderTree,1500,5,174.9639699992258,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.479,12.781,6.773,61.658,99.6,1370,0,5,0,,,
+ttg,VisibleFolderTree,1500,6,181.14784799399786,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.525,13.336,8.684,65.020,99.6,1370,0,5,0,,,
+ttg,VisibleFolderTree,1500,7,194.06663900008425,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,31.216,13.468,6.799,69.630,99.7,1371,0,4,0,,,
+ttg,VisibleFolderTree,1500,8,194.4423620007001,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,33.326,15.399,7.641,72.487,99.6,1370,0,5,0,,,
+ttg,VisibleFolderTree,1500,9,180.7820179965347,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,30.527,12.506,6.335,64.071,99.6,1370,0,5,0,,,
+ttg,VisibleFolderTree,1500,10,182.19857600342948,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,31.114,13.791,7.350,66.864,99.6,1369,0,6,0,,,
+markov1-pooled-N10,VisibleFolderTree,100,1,237.52199599402957,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,3.0,345,100,3,97,342,0.000,1.706,4.917,168.193,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit100.json
+markov1-pooled-N10,VisibleFolderTree,100,2,236.85194700374268,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,3.0,345,100,3,97,342,0.000,1.796,3.104,165.294,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit100.json
+markov1-pooled-N10,VisibleFolderTree,100,3,229.91009399993345,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,3.0,345,100,3,97,342,0.000,1.798,3.082,160.854,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit100.json
+markov1-pooled-N10,VisibleFolderTree,100,4,219.90166598698124,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,3.0,345,100,3,97,342,0.000,1.846,4.024,154.364,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit100.json
+markov1-pooled-N10,VisibleFolderTree,100,5,236.24369098979514,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,3.0,345,100,3,97,342,0.000,1.706,3.528,166.359,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit100.json
+markov1-pooled-N10,VisibleFolderTree,100,6,218.42083398951218,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,3.0,345,100,3,97,342,0.000,1.669,2.863,151.071,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit100.json
+markov1-pooled-N10,VisibleFolderTree,100,7,230.18400400178507,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,3.0,345,100,3,97,342,0.000,1.693,4.158,163.002,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit100.json
+markov1-pooled-N10,VisibleFolderTree,100,8,227.9128700029105,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,3.0,345,100,3,97,342,0.000,1.744,3.829,158.677,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit100.json
+markov1-pooled-N10,VisibleFolderTree,100,9,215.9270299889613,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,3.0,345,100,3,97,342,0.000,1.728,3.021,151.514,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit100.json
+markov1-pooled-N10,VisibleFolderTree,100,10,233.43450299580581,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,3.0,345,100,3,97,342,0.000,1.718,3.112,166.048,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit100.json
+markov1-pooled-N10,VisibleFolderTree,250,1,229.2587230040226,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,1.2,345,250,3,247,342,0.000,1.969,3.938,156.613,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit250.json
+markov1-pooled-N10,VisibleFolderTree,250,2,222.31399599695578,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,1.2,345,250,3,247,342,0.000,2.033,3.664,153.915,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit250.json
+markov1-pooled-N10,VisibleFolderTree,250,3,231.54496200731955,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,1.2,345,250,3,247,342,0.000,1.965,3.942,161.387,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit250.json
+markov1-pooled-N10,VisibleFolderTree,250,4,228.0097650073003,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,1.2,345,250,3,247,342,0.000,1.943,3.920,162.812,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit250.json
+markov1-pooled-N10,VisibleFolderTree,250,5,241.48925801273435,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,1.2,345,250,3,247,342,0.000,3.520,3.450,164.118,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit250.json
+markov1-pooled-N10,VisibleFolderTree,250,6,249.8267369956011,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,1.2,345,250,3,247,342,0.000,1.989,4.877,179.659,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit250.json
+markov1-pooled-N10,VisibleFolderTree,250,7,232.41311799210962,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,1.2,345,250,3,247,342,0.000,1.989,3.170,164.210,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit250.json
+markov1-pooled-N10,VisibleFolderTree,250,8,220.69122400716878,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,1.2,345,250,3,247,342,0.000,1.896,7.077,154.817,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit250.json
+markov1-pooled-N10,VisibleFolderTree,250,9,222.42471799836494,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,1.2,345,250,3,247,342,0.000,1.977,3.372,158.680,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit250.json
+markov1-pooled-N10,VisibleFolderTree,250,10,224.71281200705562,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,1.2,345,250,3,247,342,0.000,1.894,4.501,153.892,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit250.json
+markov1-pooled-N10,VisibleFolderTree,500,1,231.88454400224146,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.6,345,500,3,497,342,0.000,2.272,5.676,161.080,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit500.json
+markov1-pooled-N10,VisibleFolderTree,500,2,230.81522500433493,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.6,345,500,3,497,342,0.000,2.257,6.442,161.350,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit500.json
+markov1-pooled-N10,VisibleFolderTree,500,3,229.34869199525565,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.6,345,500,3,497,342,0.000,2.317,5.531,161.199,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit500.json
+markov1-pooled-N10,VisibleFolderTree,500,4,234.64822801179253,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.6,345,500,3,497,342,0.000,2.418,5.956,167.709,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit500.json
+markov1-pooled-N10,VisibleFolderTree,500,5,255.2226179977879,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.6,345,500,3,497,342,0.000,2.321,6.618,181.730,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit500.json
+markov1-pooled-N10,VisibleFolderTree,500,6,227.24632199970074,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.6,345,500,3,497,342,0.000,2.413,6.145,161.621,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit500.json
+markov1-pooled-N10,VisibleFolderTree,500,7,241.8061310017947,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.6,345,500,3,497,342,0.000,2.434,5.551,167.030,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit500.json
+markov1-pooled-N10,VisibleFolderTree,500,8,238.21225500432774,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.6,345,500,3,497,342,0.000,2.352,5.846,169.175,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit500.json
+markov1-pooled-N10,VisibleFolderTree,500,9,243.52534698846284,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.6,345,500,3,497,342,0.000,4.256,5.473,167.749,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit500.json
+markov1-pooled-N10,VisibleFolderTree,500,10,221.6682989965193,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.6,345,500,3,497,342,0.000,2.300,5.816,152.907,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit500.json
+markov1-pooled-N10,VisibleFolderTree,750,1,219.0015630039852,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.4,345,750,3,747,342,0.000,2.671,6.974,151.984,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit750.json
+markov1-pooled-N10,VisibleFolderTree,750,2,234.07498600136023,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.4,345,750,3,747,342,0.000,2.725,7.614,166.925,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit750.json
+markov1-pooled-N10,VisibleFolderTree,750,3,229.65896599635016,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.4,345,750,3,747,342,0.000,2.697,9.858,154.089,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit750.json
+markov1-pooled-N10,VisibleFolderTree,750,4,237.44925700884778,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.4,345,750,3,747,342,0.000,2.657,11.218,164.003,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit750.json
+markov1-pooled-N10,VisibleFolderTree,750,5,243.00324299838394,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.4,345,750,3,747,342,0.000,2.763,5.479,171.054,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit750.json
+markov1-pooled-N10,VisibleFolderTree,750,6,246.71044100250583,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.4,345,750,3,747,342,0.000,2.650,5.586,165.133,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit750.json
+markov1-pooled-N10,VisibleFolderTree,750,7,231.9591599953128,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.4,345,750,3,747,342,0.000,2.772,9.294,164.270,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit750.json
+markov1-pooled-N10,VisibleFolderTree,750,8,227.04989499470685,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.4,345,750,3,747,342,0.000,4.752,6.389,149.911,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit750.json
+markov1-pooled-N10,VisibleFolderTree,750,9,253.02942900452763,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.4,345,750,3,747,342,0.000,2.833,9.909,177.944,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit750.json
+markov1-pooled-N10,VisibleFolderTree,750,10,239.27323799580336,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.4,345,750,3,747,342,0.000,2.702,6.157,165.967,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit750.json
+markov1-pooled-N10,VisibleFolderTree,1000,1,228.2822959969053,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.3,345,1000,3,997,342,0.000,3.035,8.746,156.122,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit1000.json
+markov1-pooled-N10,VisibleFolderTree,1000,2,243.07884900190402,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.3,345,1000,3,997,342,0.000,3.023,10.572,169.378,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit1000.json
+markov1-pooled-N10,VisibleFolderTree,1000,3,233.2341000001179,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.3,345,1000,3,997,342,0.000,3.149,12.569,160.931,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit1000.json
+markov1-pooled-N10,VisibleFolderTree,1000,4,229.54337199917063,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.3,345,1000,3,997,342,0.000,3.159,6.967,160.679,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit1000.json
+markov1-pooled-N10,VisibleFolderTree,1000,5,231.50744700978976,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.3,345,1000,3,997,342,0.000,3.059,7.333,158.201,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit1000.json
+markov1-pooled-N10,VisibleFolderTree,1000,6,222.42619100143202,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.3,345,1000,3,997,342,0.000,3.135,8.857,154.320,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit1000.json
+markov1-pooled-N10,VisibleFolderTree,1000,7,228.0840399907902,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.3,345,1000,3,997,342,0.000,2.986,7.056,154.254,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit1000.json
+markov1-pooled-N10,VisibleFolderTree,1000,8,231.55686899553984,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.3,345,1000,3,997,342,0.000,3.096,10.695,159.146,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit1000.json
+markov1-pooled-N10,VisibleFolderTree,1000,9,225.0102300022263,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.3,345,1000,3,997,342,0.000,3.155,10.038,154.034,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit1000.json
+markov1-pooled-N10,VisibleFolderTree,1000,10,230.70493798877578,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.3,345,1000,3,997,342,0.000,2.971,9.342,161.116,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit1000.json
+markov1-pooled-N10,VisibleFolderTree,1500,1,223.39122999983374,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.2,345,1500,3,1497,342,0.000,3.635,11.848,154.351,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit1500.json
+markov1-pooled-N10,VisibleFolderTree,1500,2,229.24143000273034,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.2,345,1500,3,1497,342,0.000,3.823,12.369,156.257,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit1500.json
+markov1-pooled-N10,VisibleFolderTree,1500,3,252.08912500238512,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.2,345,1500,3,1497,342,0.000,3.670,11.091,180.129,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit1500.json
+markov1-pooled-N10,VisibleFolderTree,1500,4,238.64376699202694,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.2,345,1500,3,1497,342,0.000,3.830,14.353,168.479,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit1500.json
+markov1-pooled-N10,VisibleFolderTree,1500,5,225.79802499967627,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.2,345,1500,3,1497,342,0.000,3.820,15.131,152.381,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit1500.json
+markov1-pooled-N10,VisibleFolderTree,1500,6,226.08257899992168,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.2,345,1500,3,1497,342,0.000,3.837,8.973,157.762,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit1500.json
+markov1-pooled-N10,VisibleFolderTree,1500,7,248.94162500277162,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.2,345,1500,3,1497,342,0.000,6.114,9.917,168.859,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit1500.json
+markov1-pooled-N10,VisibleFolderTree,1500,8,249.3318370106863,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.2,345,1500,3,1497,342,0.000,3.704,8.343,177.244,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit1500.json
+markov1-pooled-N10,VisibleFolderTree,1500,9,232.66987199895084,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.2,345,1500,3,1497,342,0.000,3.674,12.580,155.317,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit1500.json
+markov1-pooled-N10,VisibleFolderTree,1500,10,231.6619699995499,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.2,345,1500,3,1497,342,0.000,3.762,11.939,161.917,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/markov_models/jdrive/VisibleFolderTree/markov1-pooled-N10_seed42_limit1500.json
+coaccess-pooled-N10,VisibleFolderTree,100,1,224.73943000659347,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,3.0,345,100,3,97,342,0.000,0.507,3.522,155.520,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit100.json
+coaccess-pooled-N10,VisibleFolderTree,100,2,225.79629300162196,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,3.0,345,100,3,97,342,0.000,0.487,4.122,158.770,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit100.json
+coaccess-pooled-N10,VisibleFolderTree,100,3,217.96423199702986,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,3.0,345,100,3,97,342,0.000,0.483,3.193,153.039,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit100.json
+coaccess-pooled-N10,VisibleFolderTree,100,4,218.3401680085808,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,3.0,345,100,3,97,342,0.000,0.505,3.453,152.630,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit100.json
+coaccess-pooled-N10,VisibleFolderTree,100,5,237.40492199431174,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,3.0,345,100,3,97,342,0.000,0.526,3.304,171.787,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit100.json
+coaccess-pooled-N10,VisibleFolderTree,100,6,225.36158600996714,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,3.0,345,100,3,97,342,0.000,0.497,2.758,157.100,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit100.json
+coaccess-pooled-N10,VisibleFolderTree,100,7,219.74977299396414,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,3.0,345,100,3,97,342,0.000,0.528,3.250,156.153,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit100.json
+coaccess-pooled-N10,VisibleFolderTree,100,8,225.11872999893967,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,3.0,345,100,3,97,342,0.000,0.480,3.485,155.405,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit100.json
+coaccess-pooled-N10,VisibleFolderTree,100,9,223.17792699323036,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,3.0,345,100,3,97,342,0.000,0.516,2.723,155.344,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit100.json
+coaccess-pooled-N10,VisibleFolderTree,100,10,225.88450599869248,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,3.0,345,100,3,97,342,0.000,0.479,3.353,153.754,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit100.json
+coaccess-pooled-N10,VisibleFolderTree,250,1,216.86598799715284,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,1.2,345,250,3,247,342,0.000,0.714,4.314,151.770,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit250.json
+coaccess-pooled-N10,VisibleFolderTree,250,2,221.27822000766173,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,1.2,345,250,3,247,342,0.000,0.693,3.878,155.244,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit250.json
+coaccess-pooled-N10,VisibleFolderTree,250,3,227.60164800274651,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,1.2,345,250,3,247,342,0.000,0.696,3.581,162.898,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit250.json
+coaccess-pooled-N10,VisibleFolderTree,250,4,215.59497200360056,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,1.2,345,250,3,247,342,0.000,0.767,3.454,149.501,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit250.json
+coaccess-pooled-N10,VisibleFolderTree,250,5,232.24478200427257,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,1.2,345,250,3,247,342,0.000,1.259,5.881,162.565,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit250.json
+coaccess-pooled-N10,VisibleFolderTree,250,6,216.11856399977114,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,1.2,345,250,3,247,342,0.000,0.695,3.630,149.177,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit250.json
+coaccess-pooled-N10,VisibleFolderTree,250,7,217.9172589967493,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,1.2,345,250,3,247,342,0.000,0.702,3.322,153.534,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit250.json
+coaccess-pooled-N10,VisibleFolderTree,250,8,221.88888399978168,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,1.2,345,250,3,247,342,0.000,0.704,3.976,157.575,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit250.json
+coaccess-pooled-N10,VisibleFolderTree,250,9,218.9084799902048,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,1.2,345,250,3,247,342,0.000,0.691,4.123,150.066,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit250.json
+coaccess-pooled-N10,VisibleFolderTree,250,10,224.7771849943092,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,1.2,345,250,3,247,342,0.000,0.700,3.413,155.458,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit250.json
+coaccess-pooled-N10,VisibleFolderTree,500,1,224.9381470028311,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.6,345,500,3,497,342,0.000,1.063,7.308,156.953,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit500.json
+coaccess-pooled-N10,VisibleFolderTree,500,2,224.69696299231146,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.6,345,500,3,497,342,0.000,1.071,5.025,157.669,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit500.json
+coaccess-pooled-N10,VisibleFolderTree,500,3,222.6966580055887,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.6,345,500,3,497,342,0.000,1.056,5.326,156.077,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit500.json
+coaccess-pooled-N10,VisibleFolderTree,500,4,236.76318999787327,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.6,345,500,3,497,342,0.000,1.075,4.627,165.959,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit500.json
+coaccess-pooled-N10,VisibleFolderTree,500,5,379.40493000496645,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.6,345,500,3,497,342,0.000,1.257,9.202,295.644,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit500.json
+coaccess-pooled-N10,VisibleFolderTree,500,6,220.38559999782592,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.6,345,500,3,497,342,0.000,1.031,7.929,153.246,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit500.json
+coaccess-pooled-N10,VisibleFolderTree,500,7,238.37207900942303,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.6,345,500,3,497,342,0.000,1.037,5.262,169.078,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit500.json
+coaccess-pooled-N10,VisibleFolderTree,500,8,217.69695299735758,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.6,345,500,3,497,342,0.000,1.056,5.296,149.108,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit500.json
+coaccess-pooled-N10,VisibleFolderTree,500,9,216.3409880013205,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.6,345,500,3,497,342,0.000,1.036,6.744,150.531,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit500.json
+coaccess-pooled-N10,VisibleFolderTree,500,10,231.29493498709053,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.6,345,500,3,497,342,0.000,1.036,7.587,161.870,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit500.json
+coaccess-pooled-N10,VisibleFolderTree,750,1,272.1748540061526,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.4,345,750,3,747,342,0.000,1.400,6.240,203.427,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit750.json
+coaccess-pooled-N10,VisibleFolderTree,750,2,234.17388800589833,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.4,345,750,3,747,342,0.000,1.401,7.665,165.295,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit750.json
+coaccess-pooled-N10,VisibleFolderTree,750,3,231.22758799581788,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.4,345,750,3,747,342,0.000,1.404,8.125,163.635,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit750.json
+coaccess-pooled-N10,VisibleFolderTree,750,4,223.33700800663792,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.4,345,750,3,747,342,0.000,1.400,5.983,150.998,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit750.json
+coaccess-pooled-N10,VisibleFolderTree,750,5,220.45853399322368,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.4,345,750,3,747,342,0.000,1.400,6.320,155.449,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit750.json
+coaccess-pooled-N10,VisibleFolderTree,750,6,226.48770100204274,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.4,345,750,3,747,342,0.000,1.407,7.341,155.079,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit750.json
+coaccess-pooled-N10,VisibleFolderTree,750,7,217.79768000124022,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.4,345,750,3,747,342,0.000,1.422,7.227,151.619,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit750.json
+coaccess-pooled-N10,VisibleFolderTree,750,8,254.7560480015818,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.4,345,750,3,747,342,0.000,1.405,6.511,176.035,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit750.json
+coaccess-pooled-N10,VisibleFolderTree,750,9,234.22841899446212,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.4,345,750,3,747,342,0.000,1.438,6.309,162.207,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit750.json
+coaccess-pooled-N10,VisibleFolderTree,750,10,221.82815500127617,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.4,345,750,3,747,342,0.000,1.409,8.408,155.604,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit750.json
+coaccess-pooled-N10,VisibleFolderTree,1000,1,229.17457300354727,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.3,345,1000,3,997,342,0.000,1.886,8.487,158.625,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit1000.json
+coaccess-pooled-N10,VisibleFolderTree,1000,2,230.9724369988544,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.3,345,1000,3,997,342,0.000,1.783,10.424,161.107,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit1000.json
+coaccess-pooled-N10,VisibleFolderTree,1000,3,227.98174299532548,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.3,345,1000,3,997,342,0.000,1.822,12.699,155.327,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit1000.json
+coaccess-pooled-N10,VisibleFolderTree,1000,4,242.37731299945153,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.3,345,1000,3,997,342,0.000,1.774,7.866,165.409,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit1000.json
+coaccess-pooled-N10,VisibleFolderTree,1000,5,224.77261000312865,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.3,345,1000,3,997,342,0.000,1.778,10.428,152.645,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit1000.json
+coaccess-pooled-N10,VisibleFolderTree,1000,6,230.30131599807646,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.3,345,1000,3,997,342,0.000,1.789,9.580,161.213,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit1000.json
+coaccess-pooled-N10,VisibleFolderTree,1000,7,221.999514993513,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.3,345,1000,3,997,342,0.000,1.760,8.734,150.836,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit1000.json
+coaccess-pooled-N10,VisibleFolderTree,1000,8,232.4914170021657,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.3,345,1000,3,997,342,0.000,1.788,8.844,158.856,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit1000.json
+coaccess-pooled-N10,VisibleFolderTree,1000,9,220.35384499758948,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.3,345,1000,3,997,342,0.000,1.800,8.055,153.672,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit1000.json
+coaccess-pooled-N10,VisibleFolderTree,1000,10,256.22870899678674,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.3,345,1000,3,997,342,0.000,1.999,10.706,175.993,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit1000.json
+coaccess-pooled-N10,VisibleFolderTree,1500,1,237.4348339944845,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.2,345,1500,3,1497,342,0.000,4.504,11.951,160.483,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit1500.json
+coaccess-pooled-N10,VisibleFolderTree,1500,2,239.1019439965021,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.2,345,1500,3,1497,342,0.000,2.446,12.716,169.357,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit1500.json
+coaccess-pooled-N10,VisibleFolderTree,1500,3,234.04497200681362,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.2,345,1500,3,1497,342,0.000,2.456,9.669,163.012,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit1500.json
+coaccess-pooled-N10,VisibleFolderTree,1500,4,222.9148109909147,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.2,345,1500,3,1497,342,0.000,2.424,11.067,155.575,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit1500.json
+coaccess-pooled-N10,VisibleFolderTree,1500,5,229.84429699135944,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.2,345,1500,3,1497,342,0.000,2.543,12.972,160.693,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit1500.json
+coaccess-pooled-N10,VisibleFolderTree,1500,6,234.24798200721852,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.2,345,1500,3,1497,342,0.000,2.463,10.656,164.749,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit1500.json
+coaccess-pooled-N10,VisibleFolderTree,1500,7,229.17759499978274,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.2,345,1500,3,1497,342,0.000,2.533,11.024,156.411,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit1500.json
+coaccess-pooled-N10,VisibleFolderTree,1500,8,234.781232997193,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.2,345,1500,3,1497,342,0.000,2.468,11.955,162.485,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit1500.json
+coaccess-pooled-N10,VisibleFolderTree,1500,9,230.51824100548401,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.2,345,1500,3,1497,342,0.000,2.534,14.416,155.478,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit1500.json
+coaccess-pooled-N10,VisibleFolderTree,1500,10,226.11581899400335,e5857af852074926a10542ebd9f2ce63,10,10,42,0.9,0.2,345,1500,3,1497,342,0.000,2.536,13.839,152.993,74.9,1029,0,345,0,,,/home/patrickli/Space/jaseci_env/jdrive/coaccess_models/jdrive/VisibleFolderTree/coaccess-pooled-N10_seed42_limit1500.json
+none,VisibleFolderTree,0,1,220.62351899512578,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.000,0.000,159.243,74.9,1029,0,345,0,,,
+none,VisibleFolderTree,0,2,212.3598280013539,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.000,0.000,150.579,74.9,1029,0,345,0,,,
+none,VisibleFolderTree,0,3,237.0044639974367,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.000,0.000,172.670,74.9,1029,0,345,0,,,
+none,VisibleFolderTree,0,4,217.3697109974455,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.000,0.000,153.890,74.9,1029,0,345,0,,,
+none,VisibleFolderTree,0,5,220.91381400241517,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.000,0.000,153.395,74.9,1029,0,345,0,,,
+none,VisibleFolderTree,0,6,225.0193189975107,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.000,0.000,158.302,74.9,1029,0,345,0,,,
+none,VisibleFolderTree,0,7,213.57264499238227,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.000,0.000,147.904,74.9,1029,0,345,0,,,
+none,VisibleFolderTree,0,8,220.61969101196155,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.000,0.000,155.040,74.9,1029,0,345,0,,,
+none,VisibleFolderTree,0,9,217.89811199414544,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.000,0.000,154.804,74.9,1029,0,345,0,,,
+none,VisibleFolderTree,0,10,224.1770179971354,e5857af852074926a10542ebd9f2ce63,,10,,,,,,,,,0.000,0.000,0.000,157.130,74.9,1029,0,345,0,,,
+
