@@ -8,4 +8,4 @@ async_prefetch = "thread"
 prefetch_workers = 4
 
 [serve]
-profile = false
+profile = true
