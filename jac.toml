@@ -7,6 +7,7 @@ entry-point = "main.jac"
 [serve]
 base_route_app = "app"
 docs_enabled = true
+profile = true
 
 [environments.ttg.run]
 prefetching = "ttg"

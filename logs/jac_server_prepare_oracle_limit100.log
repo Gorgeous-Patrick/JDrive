@@ -6,13 +6,13 @@ Building client bundle...
   ⏳ Installing dependencies...
 
 
-  ✔ Dependencies installed (0.9s)
+  ✔ Dependencies installed (0.8s)
 
   ⏳ Building client bundle...
 
 
-  ✔ Client bundle built (1.3s)
-  ✔ Client bundle ready (5.4s)
+  ✔ Client bundle built (1.2s)
+  ✔ Client bundle ready (5.2s)
 INFO - Admin portal endpoints registered at /admin
 INFO - LLM telemetry: litellm not available, skipping litellm callback
 INFO - LLM telemetry: byllm not available, skipping agent callback
@@ -24,17 +24,17 @@ INFO - No emailer provider configured - email features disabled. Set [plugins.sc
   JAC DEV SERVER v0.16.1
 
   ➜  Local:     http://localhost:8000/
-  ➜  Network:   http://172.22.0.2:8000/
+  ➜  Network:   http://172.20.0.2:8000/
 
   🚀 Server ready
 
   JAC DEV SERVER v0.16.1
 
   ➜  Local:     http://localhost:8000/
-  ➜  Network:   http://172.22.0.2:8000/
+  ➜  Network:   http://172.20.0.2:8000/
 
   🚀 Server ready
 
-{"ts": "2026-08-24T07:50:52.733138Z", "level": "INFO", "service": "unknown", "trace_id": null, "msg": "127.0.0.1:53720 - \"GET /docs HTTP/1.1\" 200"}
-{"ts": "2026-08-24T07:50:52.921997Z", "level": "INFO", "service": "unknown", "trace_id": null, "msg": "127.0.0.1:53728 - \"POST /user/login HTTP/1.1\" 200"}
-{"ts": "2026-08-24T07:50:52.922300Z", "level": "WARNING", "service": "unknown", "trace_id": null, "msg": "drain: started (timeout=10.0s, inflight=0)"}
+{"ts": "2026-08-24T21:32:31.726319Z", "level": "INFO", "service": "unknown", "trace_id": null, "msg": "127.0.0.1:59208 - \"GET /docs HTTP/1.1\" 200"}
+{"ts": "2026-08-24T21:32:31.918142Z", "level": "INFO", "service": "unknown", "trace_id": null, "msg": "127.0.0.1:59224 - \"POST /user/login HTTP/1.1\" 200"}
+{"ts": "2026-08-24T21:32:31.918446Z", "level": "WARNING", "service": "unknown", "trace_id": null, "msg": "drain: started (timeout=10.0s, inflight=0)"}

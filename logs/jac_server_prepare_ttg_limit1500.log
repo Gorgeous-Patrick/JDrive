@@ -16,17 +16,17 @@ INFO - No emailer provider configured - email features disabled. Set [plugins.sc
   JAC DEV SERVER v0.16.1
 
   ➜  Local:     http://localhost:8000/
-  ➜  Network:   http://172.22.0.2:8000/
+  ➜  Network:   http://172.20.0.2:8000/
 
   🚀 Server ready
 
   JAC DEV SERVER v0.16.1
 
   ➜  Local:     http://localhost:8000/
-  ➜  Network:   http://172.22.0.2:8000/
+  ➜  Network:   http://172.20.0.2:8000/
 
   🚀 Server ready
 
-{"ts": "2026-08-24T08:19:11.213042Z", "level": "INFO", "service": "unknown", "trace_id": null, "msg": "127.0.0.1:45036 - \"GET /docs HTTP/1.1\" 200"}
-{"ts": "2026-08-24T08:19:11.402045Z", "level": "INFO", "service": "unknown", "trace_id": null, "msg": "127.0.0.1:45050 - \"POST /user/login HTTP/1.1\" 200"}
-{"ts": "2026-08-24T08:19:11.402398Z", "level": "WARNING", "service": "unknown", "trace_id": null, "msg": "drain: started (timeout=10.0s, inflight=0)"}
+{"ts": "2026-08-24T22:01:32.498947Z", "level": "INFO", "service": "unknown", "trace_id": null, "msg": "127.0.0.1:33664 - \"GET /docs HTTP/1.1\" 200"}
+{"ts": "2026-08-24T22:01:32.689357Z", "level": "INFO", "service": "unknown", "trace_id": null, "msg": "127.0.0.1:33676 - \"POST /user/login HTTP/1.1\" 200"}
+{"ts": "2026-08-24T22:01:32.689638Z", "level": "WARNING", "service": "unknown", "trace_id": null, "msg": "drain: started (timeout=10.0s, inflight=0)"}
