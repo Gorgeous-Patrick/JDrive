@@ -63,7 +63,7 @@ impl VisibleFolderTree.walk {
 
 impl VisibleFolderTree.done {
     if jid(here) == self.start_id {
-        self.entries.sort(key=lambda e: FolderTreeEntry : e.path);
+        self.entries.sort(key=lambda (e: FolderTreeEntry) { e.path; });
         report FolderTreeView(id=self.start_id, entries=self.entries);
     }
 }

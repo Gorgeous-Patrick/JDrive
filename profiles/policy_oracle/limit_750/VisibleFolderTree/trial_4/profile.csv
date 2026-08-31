@@ -1,2 +1,2 @@
 node_num,edge_num,tweet_num,ttg_enabled,ttg_total_ms,topo_idx_ms,ttg_ms,prefetch_ms,walker_ms,resolve_total_ms
-,,,enabled,10.239,0.000,2.905,18.054,364.510,0.000
+,,,enabled,6.594,0.000,3.323,45.113,1116.871,0.000

@@ -2,15 +2,13 @@
 
 File bytes are stored on the server via the ambient `store()` builtin
 (LocalStorage, local disk under ./blobs). Uploads use a native multipart
-`UploadFile` field; the File node keeps a `blob_key` = the storage path.
+multipart file field; the File node keeps a `blob_key` = the storage path.
 
 v1: a single global root owns the drive; walkers spawn on `root` (GetRoot) or
 on a Folder/File anchor by id. Sharing is deferred; the schema is ready.
 """
 
 import from datetime { datetime }
-import from fastapi { UploadFile }
-
 # local-disk object store (no cloud); create_dirs=True by default
 glob storage: any = store(base_path="./blobs");
 
@@ -101,7 +99,7 @@ walker TrashFolder {
 }
 
 walker Upload {
-    has file: UploadFile;         # native multipart file param
+    has file: any;                # native multipart file param
     can run with Folder entry;
 }
 
