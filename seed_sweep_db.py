@@ -201,6 +201,7 @@ def main() -> int:
     parser.add_argument("--base-url", default=os.environ.get("BASE_URL", "localhost:8000"))
     parser.add_argument("--username", default=os.environ.get("TEST_USER", "sweep_user"))
     parser.add_argument("--password", default=os.environ.get("TEST_PASSWORD", "password"))
+    parser.add_argument("--users", type=int, default=int(os.environ.get("SWEEP_SEED_USERS", "1")))
     parser.add_argument("--visible-depth", type=int, default=int(os.environ.get("SWEEP_SEED_VISIBLE_DEPTH", "5")))
     parser.add_argument("--visible-branching", type=int, default=int(os.environ.get("SWEEP_SEED_VISIBLE_BRANCHING", "4")))
     parser.add_argument("--hidden-depth", type=int, default=int(os.environ.get("SWEEP_SEED_HIDDEN_DEPTH", "5")))
@@ -210,42 +211,57 @@ def main() -> int:
     args = parser.parse_args()
 
     wait_for_server(args.base_url)
-    client = Client(args.base_url, args.username, args.password)
-    client.register()
-    client.login()
+    if args.users < 1:
+        raise ValueError("--users must be at least 1")
 
-    root = client.root_folder()
-    root_id = str(root["id"])
-    existing_names = {entry.get("name") for entry in client.list_folder(root_id).get("entries", [])}
-    if "sweep-measured" in existing_names or "sweep-visible" in existing_names:
-        raise RuntimeError(
-            "sweep benchmark data already exists. Start with a fresh DB or remove the old sweep dataset."
-        )
-
-    print(f"My Drive folder: {root_id}")
-    measured = create_benchmark_root(
-        client=client,
-        parent_id=root_id,
-        name="sweep-measured",
-        visible_depth=args.visible_depth,
-        visible_branching=args.visible_branching,
-        hidden_depth=args.hidden_depth,
-        hidden_branching=args.hidden_branching,
-    )
-
+    user_summaries: list[dict[str, Any]] = []
     training_roots: list[dict[str, Any]] = []
-    for idx in range(args.train_roots):
-        training_roots.append(
-            create_benchmark_root(
-                client=client,
-                parent_id=root_id,
-                name=f"sweep-train-{idx:02d}",
-                visible_depth=args.visible_depth,
-                visible_branching=args.visible_branching,
-                hidden_depth=args.hidden_depth,
-                hidden_branching=args.hidden_branching,
+    for user_idx in range(args.users):
+        username = args.username if args.users == 1 else f"{args.username}_{user_idx:04d}"
+        print(f"=== Seeding user {user_idx + 1}/{args.users}: {username} ===", flush=True)
+        client = Client(args.base_url, username, args.password)
+        client.register()
+        client.login()
+
+        root = client.root_folder()
+        root_id = str(root["id"])
+        existing_names = {entry.get("name") for entry in client.list_folder(root_id).get("entries", [])}
+        if "sweep-measured" in existing_names or "sweep-visible" in existing_names:
+            raise RuntimeError(
+                f"sweep benchmark data already exists for {username}. "
+                "Start with a fresh DB or remove the old sweep dataset."
             )
+
+        print(f"{username}: My Drive folder: {root_id}")
+        measured = create_benchmark_root(
+            client=client,
+            parent_id=root_id,
+            name="sweep-measured",
+            visible_depth=args.visible_depth,
+            visible_branching=args.visible_branching,
+            hidden_depth=args.hidden_depth,
+            hidden_branching=args.hidden_branching,
         )
+        measured["username"] = username
+        measured["container_root_id"] = root_id
+        user_summaries.append(measured)
+
+        if user_idx == 0:
+            for idx in range(args.train_roots):
+                training_roots.append(
+                    create_benchmark_root(
+                        client=client,
+                        parent_id=root_id,
+                        name=f"sweep-train-{idx:02d}",
+                        visible_depth=args.visible_depth,
+                        visible_branching=args.visible_branching,
+                        hidden_depth=args.hidden_depth,
+                        hidden_branching=args.hidden_branching,
+                    )
+                )
+
+    measured = user_summaries[0]
+    root_id = measured["container_root_id"]
 
     summary = {
         "root_id": measured["root_id"],
@@ -255,7 +271,9 @@ def main() -> int:
         "hidden_folders": measured["hidden_folders"],
         "expected_visible_entries": measured["expected_visible_entries"],
         "training_roots": training_roots,
+        "users": user_summaries,
         "seed_shape": {
+            "users": args.users,
             "visible_depth": args.visible_depth,
             "visible_branching": args.visible_branching,
             "hidden_depth": args.hidden_depth,

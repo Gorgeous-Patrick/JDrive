@@ -1,0 +1,322 @@
+{
+  "root_id": "90e9e0e2a22146208eb5078336775c5c",
+  "container_root_id": "9e32978ad7324a599c2527cf1214735f",
+  "username": "sweep_user",
+  "visible_folders": 341,
+  "hidden_folders": 341,
+  "expected_visible_entries": 342,
+  "training_roots": [
+    {
+      "root_id": "04c17a842ca747e780b3771fb8002ab0",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "5a565b2ad3ea46cfafa9b3d0a837c6e9",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "31c66c7c342b4705b9710c0363b20f5e",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "af139042197d4344b20f270b24be0801",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "8bf46908482f4cf3a601a6b0a566d9e9",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "bb04630c280f483397d2b553f8bb7777",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "ed725735b7104159920d556fb2a44eb2",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "2119bb21dd684e75826e0510e0fea08a",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "7ac540e19a0a4808a37c5c32af034bf1",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "a4239e539cbe4befad692541a8283cd8",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "18873075cb08464eab0cba56345b6f4d",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "de0d78aa93e44080b40f17ddeebe4d61",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "f94cca2dbbca44bc925c1f3997814821",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "271d53f598614f1a8b69f3fadee742d3",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "2f3ac65767314c7eb29999b75fd6cc0d",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "b1b4051257d64dd78f38cceb5dfa8180",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "db38f00e850342d5accf4bee857365e6",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "9792397dce924a93ab681e6c2e9d25a6",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "3cce1cfc62e644128546c6b103b14602",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "5517f3f20913494d9fd3a687a0efac08",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "eb049e47ed234ecfae727e31103f162b",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "c0fb23660b9049ee873164e41d40f251",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "0e026b8966ea45a1a321b7db8894f4f0",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "22708d0fde824be48526d000d8f550cd",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "7aea6da6fafc4dd0b243556b0995c972",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "75e7570344b745759208ba0f3fcfa59d",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "e897cfb7f7ce453e9b93ffa279adf7ce",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "04023849bbe643cca4f26dd71de413f3",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "e51d7e4e701143efa65aacc9db4e34b8",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "fb3b1826749140718185691fab25748b",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "35649a7ca07e405e9a5fd6507f5e36b6",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "40f8acef15a245df8a697f154b669f1c",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "a5aecc32bbef4259b7623a539e805668",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "26227dde143a401f80e8b947cd80b2c3",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "28ca6f999e5d4c0ba9e19ccb557f37ac",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "6f799431222a4f069e53ad809c649f63",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "dbd8660495bf46ca9f9fc1cb7629cf4c",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "f7d2d4e22dd347899fceab0bf868a7c7",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "0a4a3fcb36df4998b83d3d3468da44ee",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "a8bd741b2b1845c9aa022e1d643d6e7e",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "cb3380b7ccc8468c89c29369b9195d35",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "fa35900dea844a368b8d1ed2a8a702a9",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "9c70a2b998274021b74adfd29637c134",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "94f1e671557b42018ed6d5c6d438356a",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "8701a4d72149476983b19878b0a07143",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "a34742791e444b2c833c7f2de86b50bf",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "987e9508e80e494e953949764a3c47eb",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "d179ecec08954d79976b40f1d90ed538",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    },
+    {
+      "root_id": "a70ae1131ebe4cd5848f54a79639af0e",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342
+    }
+  ],
+  "users": [
+    {
+      "root_id": "90e9e0e2a22146208eb5078336775c5c",
+      "visible_folders": 341,
+      "hidden_folders": 341,
+      "expected_visible_entries": 342,
+      "username": "sweep_user",
+      "container_root_id": "9e32978ad7324a599c2527cf1214735f"
+    }
+  ],
+  "seed_shape": {
+    "users": 1,
+    "visible_depth": 5,
+    "visible_branching": 4,
+    "hidden_depth": 5,
+    "hidden_branching": 4,
+    "train_roots": 49
+  }
+}
