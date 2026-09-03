@@ -4,7 +4,6 @@
 ⚠ jac.toml has a [plugins] table (client); the [plugins.*] namespace was removed and these settings are ignored. Move [plugins.X] to top-level [X], e.g. [plugins.scale.database] -> [scale.database].
 ⚠ jac.toml has a [plugins] table (client); the [plugins.*] namespace was removed and these settings are ignored. Move [plugins.X] to top-level [X], e.g. [plugins.scale.database] -> [scale.database].
 ⚠ jac.toml has a [plugins] table (client); the [plugins.*] namespace was removed and these settings are ignored. Move [plugins.X] to top-level [X], e.g. [plugins.scale.database] -> [scale.database].
-⚠ jac.toml has a [plugins] table (client); the [plugins.*] namespace was removed and these settings are ignored. Move [plugins.X] to top-level [X], e.g. [plugins.scale.database] -> [scale.database].
 INFO - Admin portal endpoints registered at /admin
 INFO - LLM telemetry: litellm not available, skipping litellm callback
 INFO - LLM telemetry: byllm agent callback registered
@@ -37,4 +36,4 @@ INFO - Scheduler subsystem ready
 
   127.0.0.1 - "GET /docs HTTP/1.1" 200
   127.0.0.1 - "POST /user/login HTTP/1.1" 200
-{"ts": "2026-08-31T15:31:39.130581Z", "level": "WARNING", "service": "unknown", "trace_id": null, "msg": "drain: started (timeout=10.0s, inflight=0)"}
+{"ts": "2026-09-02T14:44:04.499115Z", "level": "WARNING", "service": "unknown", "trace_id": null, "msg": "drain: started (timeout=10.0s, inflight=0)"}

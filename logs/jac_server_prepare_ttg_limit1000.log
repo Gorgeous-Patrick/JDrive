@@ -36,4 +36,4 @@ INFO - Scheduler subsystem ready
 
   127.0.0.1 - "GET /docs HTTP/1.1" 200
   127.0.0.1 - "POST /user/login HTTP/1.1" 200
-{"ts": "2026-08-31T15:37:04.234585Z", "level": "WARNING", "service": "unknown", "trace_id": null, "msg": "drain: started (timeout=10.0s, inflight=0)"}
+{"ts": "2026-09-02T14:49:28.837636Z", "level": "WARNING", "service": "unknown", "trace_id": null, "msg": "drain: started (timeout=10.0s, inflight=0)"}
