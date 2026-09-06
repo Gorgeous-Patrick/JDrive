@@ -143,6 +143,10 @@ def _dbridge_like_jac_id(value: any) -> str {
     return jid(value);
 }
 
+def _dbridge_like_uuid_hex(value: any) -> str {
+    return str(UUID(str(value))).replace("-", "");
+}
+
 def _dbridge_like_remember(order: list[str], seen: set[str], uid: str) -> None {
     if uid and uid not in seen {
         seen.add(uid);
@@ -258,66 +262,41 @@ def _dbridge_like_batch_folders(ids: list[str], context: str) -> dict[str, Folde
     return folders;
 }
 
-def _dbridge_like_child_folder_ids_by_parent(parent_ids: list[str]) -> dict[str, list[str]] {
-    out: dict[str, list[str]] = {};
-    if not parent_ids {
-        return out;
-    }
-    canonical_parent_ids: list[str] = [];
-    canonical_to_input: dict[str, str] = {};
-    for parent_id in parent_ids {
-        canonical = str(UUID(parent_id));
-        canonical_parent_ids.append(canonical);
-        canonical_to_input[canonical] = parent_id;
-        out[parent_id] = [];
-    }
+def _dbridge_like_child_folder_ids(parent_id: str) -> list[str] {
+    canonical_parent_id = str(UUID(parent_id));
     rows = _dbridge_like_store().rows(
         """
-        WITH parents AS (
-            SELECT unnest(CAST(:parent_ids AS uuid[])) AS parent_id
-        )
-        SELECT p.parent_id::text, e.dst::text
-        FROM parents p
-        JOIN anchors e ON e.src = p.parent_id
+        SELECT e.dst::text
+        FROM anchors e
         JOIN anchors dst ON dst.id = e.dst
-        WHERE e.kind = 'EdgeAnchor'
+        WHERE e.src = :parent_id
+          AND e.kind = 'EdgeAnchor'
           AND e.arch_type = 'Contains'
           AND dst.kind = 'NodeAnchor'
           AND dst.arch_type = 'Folder'
           AND COALESCE((dst.props->'archetype'->>'trashed')::boolean, false) = false
-        ORDER BY array_position(CAST(:parent_ids AS uuid[]), p.parent_id),
-                 e.seq NULLS LAST, e.id
+        ORDER BY e.seq NULLS LAST, e.id
         """,
-        {"parent_ids": canonical_parent_ids}
+        {"parent_id": canonical_parent_id}
     );
+    out: list[str] = [];
     for r in rows {
-        parent_id = canonical_to_input.get(str(r[0]), str(r[0]));
-        child_id = str(r[1]);
-        if parent_id not in out {
-            out[parent_id] = [];
-        }
-        out[parent_id].append(child_id);
+        out.append(_dbridge_like_uuid_hex(r[0]));
     }
     return out;
 }
 
-def _dbridge_like_prefetch_jdrive_frontier(parent_ids: list[str]) -> dict[str, any] {
+def _dbridge_like_prefetch_jdrive_parent(parent_id: str) -> dict[str, any] {
     started = time.perf_counter();
     db_start = time.perf_counter();
-    child_ids_by_parent = _dbridge_like_child_folder_ids_by_parent(parent_ids);
+    child_ids = _dbridge_like_child_folder_ids(parent_id);
     db_ms = (time.perf_counter() - db_start) * 1000.0;
 
-    child_ids: list[str] = [];
-    for parent_id in parent_ids {
-        for child_id in child_ids_by_parent.get(parent_id, []) {
-            child_ids.append(child_id);
-        }
-    }
     materialize_start = time.perf_counter();
     children_by_id = _dbridge_like_batch_folders(child_ids, "prefetch");
     materialize_ms = (time.perf_counter() - materialize_start) * 1000.0;
     return {
-        "child_ids_by_parent": child_ids_by_parent,
+        "child_ids": child_ids,
         "children_by_id": children_by_id,
         "db_ms": db_ms,
         "materialize_ms": materialize_ms,
@@ -326,12 +305,12 @@ def _dbridge_like_prefetch_jdrive_frontier(parent_ids: list[str]) -> dict[str, a
     };
 }
 
-def _submit_dbridge_like_jdrive_frontier(parent_ids: list[str]) -> any {
+def _submit_dbridge_like_jdrive_parent(parent_id: str) -> any {
     ctx = contextvars.copy_context();
     return _DBRIDGE_LIKE_EXECUTOR.submit(
         ctx.run,
-        _dbridge_like_prefetch_jdrive_frontier,
-        parent_ids
+        _dbridge_like_prefetch_jdrive_parent,
+        parent_id
     );
 }
 
@@ -388,26 +367,25 @@ def dbridge_like_visible_folder_tree(folder_id: str) -> dict[str, any] {
     }
     _dbridge_like_remember(actual_order, actual_seen, folder_id);
 
-    frontier: list[dict[str, any]] = [{
+    pending: list[dict[str, any]] = [{
         "id": folder_id,
         "folder": start_folder,
         "depth": 0,
-        "path": start_folder.name
+        "path": start_folder.name,
+        "future": _submit_dbridge_like_jdrive_parent(folder_id)
     }];
-    while frontier {
-        parent_ids = [str(item["id"]) for item in frontier];
-        future = _submit_dbridge_like_jdrive_frontier(parent_ids);
-
-        for item in frontier {
-            current_id = str(item["id"]);
-            current = cast(Folder, item["folder"]);
-            depth = int(item["depth"]);
-            path = str(item["path"]);
-            entries.append(
-                FolderTreeEntry(id=current_id, name=current.name, depth=depth, path=path)
-            );
-        }
-
+    idx = 0;
+    while idx < len(pending) {
+        item = pending[idx];
+        idx += 1;
+        current_id = str(item["id"]);
+        current = cast(Folder, item["folder"]);
+        depth = int(item["depth"]);
+        path = str(item["path"]);
+        entries.append(
+            FolderTreeEntry(id=current_id, name=current.name, depth=depth, path=path)
+        );
+        future = item["future"];
         wait_start = time.perf_counter();
         prefetch_result = future.result();
         prefetch_wait_ms += (time.perf_counter() - wait_start) * 1000.0;
@@ -416,26 +394,20 @@ def dbridge_like_visible_folder_tree(folder_id: str) -> dict[str, any] {
         prefetch_ms += float(prefetch_result["elapsed_ms"]);
         query_count += int(prefetch_result["query_count"]);
 
-        child_ids_by_parent = cast(dict[str, list[str]], prefetch_result["child_ids_by_parent"]);
+        child_ids = cast(list[str], prefetch_result["child_ids"]);
         children_by_id = cast(dict[str, Folder], prefetch_result["children_by_id"]);
-        next_frontier: list[dict[str, any]] = [];
-        for item in frontier {
-            current_id = str(item["id"]);
-            depth = int(item["depth"]);
-            path = str(item["path"]);
-            for child_id in child_ids_by_parent.get(current_id, []) {
-                child = children_by_id[child_id];
-                _dbridge_like_remember(prefetched_order, prefetched_seen, child_id);
-                _dbridge_like_remember(actual_order, actual_seen, child_id);
-                next_frontier.append({
-                    "id": child_id,
-                    "folder": child,
-                    "depth": depth + 1,
-                    "path": path + "/" + child.name
-                });
-            }
+        for child_id in child_ids {
+            child = children_by_id[child_id];
+            _dbridge_like_remember(prefetched_order, prefetched_seen, child_id);
+            _dbridge_like_remember(actual_order, actual_seen, child_id);
+            pending.append({
+                "id": child_id,
+                "folder": child,
+                "depth": depth + 1,
+                "path": path + "/" + child.name,
+                "future": _submit_dbridge_like_jdrive_parent(child_id)
+            });
         }
-        frontier = next_frontier;
     }
 
     entries.sort(key=lambda (e: FolderTreeEntry) { e.path; });
