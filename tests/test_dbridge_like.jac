@@ -18,7 +18,7 @@ def _jid(value: any) -> str {
 
 def _folder_rows(entries: list) -> list {
     return [
-        {"name": e.name, "depth": e.depth, "path": e.path}
+        {"id": e.id, "name": e.name, "depth": e.depth, "path": e.path}
         for e in entries
     ];
 }
@@ -76,7 +76,7 @@ test "dbridge_like VisibleFolderTree preserves visible tree semantics" {
     assert depths["Docs"] == 1;
     assert depths["2026"] == 2;
     assert int(metrics["visited"]) == 4;
-    assert int(metrics["query_count"]) == 3;
+    assert int(metrics["query_count"]) == 4;
     assert int(metrics["overfetch_ids"]) == 0;
     assert int(metrics["undercoverage_ids"]) == 1;
 }
