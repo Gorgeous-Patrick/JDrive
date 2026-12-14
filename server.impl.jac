@@ -53,12 +53,13 @@ impl VisibleFolderTree.walk {
     self.entries.append(
         FolderTreeEntry(id=cur_id, name=here.name, depth=depth, path=path)
     );
-    for child in [here ->:Contains:->[?:Folder, trashed == False]] {
+    children = [here ->:Contains:->[?:Folder, trashed == False]];
+    for child in children {
         child_id = jid(child);
         self.depths[child_id] = depth + 1;
         self.paths[child_id] = path + "/" + child.name;
     }
-    visit [here ->:Contains:->[?:Folder, trashed == False]];
+    visit children;
 }
 
 impl VisibleFolderTree.done {
